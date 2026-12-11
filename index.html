@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chetan Prakash Sharma — AI Architect &amp; Senior Agentic AI Engineer</title>
+  <meta name="description" content="Engineering portfolio of Chetan Prakash Sharma — AI Architect & Senior Agentic AI Engineer specializing in LangGraph multi-agent systems, Enterprise RAG, MCP, AWS/Azure, and LLMOps." />
+  <meta property="og:title" content="Chetan Prakash Sharma — AI Architect &amp; Senior Agentic AI Engineer" />
+  <meta property="og:description" content="Production-grade Multi-Agent Systems, Enterprise RAG, Document Intelligence, and Multi-Cloud AI Architectures." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">CS</span>
+        <span class="brand-text">Chetan Sharma<span class="brand-role"> · AI Architect</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#projects">Portfolio</a>
+        <a href="#standards">Standards</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <span class="theme-icon">☀</span>
+        </button>
+        <a class="btn btn-sm btn-primary" href="https://github.com/Chetan-sharma04" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            AI ARCHITECT · SENIOR AGENTIC AI ENGINEER · EUROPE &amp; GLOBAL
+          </div>
+          <h1>Architecting Production-Grade <span class="gradient-text">Agentic AI</span> &amp; Distributed Cloud Systems</h1>
+          <p class="hero-subtitle">
+            I design and ship resilient multi-agent orchestration, enterprise RAG platforms, document intelligence pipelines, and observable LLM workloads across <strong>AWS</strong> and <strong>Azure</strong> — engineered beyond API wrappers.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">Explore Flagship Systems</a>
+            <a class="btn btn-secondary" href="#architecture">Inspect Architectures</a>
+            <a class="btn btn-ghost" href="mailto:sharma.chetu04@gmail.com">sharma.chetu04@gmail.com</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <span class="metric-label">Core Focus</span>
+              <span class="metric-value">Agentic AI &amp; MCP</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Cloud Platforms</span>
+              <span class="metric-value">AWS &amp; Azure</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Production Discipline</span>
+              <span class="metric-value">Eval · OTel · CI/CD</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-topology" aria-label="Production AI System Topology">
+          <div class="topology-header">
+            <span class="mono-tag">SYSTEM TOPOLOGY // BLUEPRINT</span>
+            <span class="status-pill">Production-Ready</span>
+          </div>
+          <div class="topology-layers">
+            <div class="topo-node topo-cyan">
+              <div class="topo-title">01 · Agentic Control Plane</div>
+              <div class="topo-desc">LangGraph DAGs · MCP Client/Server · HITL Approvals · Retry Policies</div>
+            </div>
+            <div class="topo-connector" aria-hidden="true">↓</div>
+            <div class="topo-split">
+              <div class="topo-node topo-indigo">
+                <div class="topo-title">02 · Hybrid RAG</div>
+                <div class="topo-desc">BM25 + pgvector · Cross-Encoder Reranking</div>
+              </div>
+              <div class="topo-node topo-emerald">
+                <div class="topo-title">03 · Document AI</div>
+                <div class="topo-desc">OCR · Pydantic Validation · Confidence</div>
+              </div>
+            </div>
+            <div class="topo-connector" aria-hidden="true">↓</div>
+            <div class="topo-node topo-amber">
+              <div class="topo-title">04 · Cloud, Observability &amp; Eval</div>
+              <div class="topo-desc">FastAPI · ECS / Kubernetes · OpenTelemetry · Langfuse · Grafana</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive Architecture Explorer -->
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">SYSTEM DESIGN</span>
+          <h2>Interactive Architecture Explorer</h2>
+          <p>Inspect how control planes, retrieval pipelines, cloud infrastructure, and observability fit together across key systems.</p>
+        </div>
+
+        <div class="arch-tabs" role="tablist" aria-label="Architecture blueprints">
+          <button class="arch-tab active" type="button" role="tab" aria-selected="true" data-arch="fleetpulse">01 · FleetPulse Nexus</button>
+          <button class="arch-tab" type="button" role="tab" aria-selected="false" data-arch="rag">02 · Enterprise RAG Platform</button>
+          <button class="arch-tab" type="button" role="tab" aria-selected="false" data-arch="agentic">03 · Agentic AI Framework (MCP)</button>
+        </div>
+
+        <div id="arch-panel" class="arch-panel">
+          <!-- Populated dynamically by script.js with initial fallback -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Projects & Live Repositories -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">ENGINEERING PORTFOLIO</span>
+          <h2>Flagship Systems &amp; Public Repositories</h2>
+          <p>Sanitized, independent reference implementations and public engineering work — structured for rapid architectural review.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" type="button" data-filter="all">All (8)</button>
+          <button class="filter-btn" type="button" data-filter="live">Live on GitHub (2)</button>
+          <button class="filter-btn" type="button" data-filter="agentic">Agentic AI</button>
+          <button class="filter-btn" type="button" data-filter="rag">RAG &amp; Document AI</button>
+          <button class="filter-btn" type="button" data-filter="cloud">Cloud &amp; LLMOps</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- 01 -->
+          <article class="project-card featured" data-tags="agentic cloud">
+            <div class="card-top">
+              <span class="card-num">01 · FLAGSHIP SYSTEM</span>
+              <span class="badge badge-blueprint">Architecture Blueprint</span>
+            </div>
+            <h3>FleetPulse Nexus</h3>
+            <p>Agentic fleet intelligence platform combining streaming vehicle telemetry, predictive maintenance scoring, and human-in-the-loop dispatch approvals.</p>
+            <ul class="card-points">
+              <li>LangGraph multi-agent triage &amp; maintenance supervisor</li>
+              <li>AWS IoT Core, SageMaker endpoints, ECS Fargate &amp; RDS</li>
+              <li>Approval gates for high-impact fleet routing actions</li>
+            </ul>
+            <div class="tag-row">
+              <span>LangGraph</span><span>AWS IoT</span><span>SageMaker</span><span>ECS</span><span>RDS</span>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="project-card" data-tags="rag">
+            <div class="card-top">
+              <span class="card-num">02 · REFERENCE PLATFORM</span>
+              <span class="badge badge-blueprint">Architecture Blueprint</span>
+            </div>
+            <h3>Enterprise RAG Platform</h3>
+            <p>Production-grade retrieval reference implementation with hybrid search, reranking, ingestion pipelines, and automated faithfulness evaluation.</p>
+            <ul class="card-points">
+              <li>Hybrid retrieval combining BM25 lexical &amp; pgvector semantic search</li>
+              <li>Cross-encoder reranking &amp; citation-grounded synthesis</li>
+              <li>FastAPI async service with retrieval &amp; hallucination evals</li>
+            </ul>
+            <div class="tag-row">
+              <span>FastAPI</span><span>PostgreSQL</span><span>pgvector</span><span>BM25</span><span>RAG Eval</span>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="project-card" data-tags="agentic">
+            <div class="card-top">
+              <span class="card-num">03 · ORCHESTRATION CORE</span>
+              <span class="badge badge-blueprint">Architecture Blueprint</span>
+            </div>
+            <h3>Agentic AI Framework</h3>
+            <p>Reusable multi-agent orchestration runtime with standardized Model Context Protocol (MCP) tooling, stateful memory, and fault tolerance.</p>
+            <ul class="card-points">
+              <li>MCP client/server integration for decoupled enterprise tools</li>
+              <li>Checkpointed state, exponential backoff &amp; circuit breakers</li>
+              <li>Human approval hooks for sensitive tool invocations</li>
+            </ul>
+            <div class="tag-row">
+              <span>LangGraph</span><span>MCP</span><span>Python</span><span>HITL</span><span>Retries</span>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="project-card" data-tags="rag">
+            <div class="card-top">
+              <span class="card-num">04 · EXTRACTION PIPELINE</span>
+              <span class="badge badge-blueprint">Architecture Blueprint</span>
+            </div>
+            <h3>Document Intelligence Engine</h3>
+            <p>Multi-format document parsing and extraction pipeline enforcing strict Pydantic output contracts and field-level confidence scoring.</p>
+            <ul class="card-points">
+              <li>Layout-aware OCR &amp; multi-format ingestion (PDF, tables, scans)</li>
+              <li>Pydantic schema validation with deterministic fallback checks</li>
+              <li>Confidence thresholds routing low-certainty docs to review</li>
+            </ul>
+            <div class="tag-row">
+              <span>OCR</span><span>Pydantic</span><span>Document AI</span><span>Validation</span>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="project-card" data-tags="cloud">
+            <div class="card-top">
+              <span class="card-num">05 · CLOUD ARCHITECTURE</span>
+              <span class="badge badge-blueprint">Architecture Blueprint</span>
+            </div>
+            <h3>Multi-Cloud AI Architecture</h3>
+            <p>Reference topologies for deploying enterprise GenAI workloads across AWS and Azure with Kubernetes, private networking, and FinOps controls.</p>
+            <ul class="card-points">
+              <li>AWS &amp; Azure reference architectures with VPC/VNet isolation</li>
+              <li>Kubernetes (EKS/AKS) autoscaling &amp; GitHub Actions CI/CD</li>
+              <li>Architecture Decision Records covering cost &amp; latency tradeoffs</li>
+            </ul>
+            <div class="tag-row">
+              <span>AWS</span><span>Azure</span><span>Kubernetes</span><span>Terraform</span><span>FinOps</span>
+            </div>
+          </article>
+
+          <!-- 06 -->
+          <article class="project-card" data-tags="cloud">
+            <div class="card-top">
+              <span class="card-num">06 · LLMOps &amp; QUALITY</span>
+              <span class="badge badge-blueprint">Architecture Blueprint</span>
+            </div>
+            <h3>LLM Observability &amp; Evaluation</h3>
+            <p>End-to-end telemetry and quality assurance stack for tracking token spend, tail latency, retrieval precision, and groundedness in production.</p>
+            <ul class="card-points">
+              <li>OpenTelemetry distributed traces across agent &amp; tool spans</li>
+              <li>Langfuse prompt versioning, cost attribution &amp; trace review</li>
+              <li>Prometheus &amp; Grafana dashboards for SLO alerting</li>
+            </ul>
+            <div class="tag-row">
+              <span>OpenTelemetry</span><span>Langfuse</span><span>Prometheus</span><span>Grafana</span>
+            </div>
+          </article>
+
+          <!-- Live Repo: BMW-task -->
+          <article class="project-card live-card" data-tags="live rag agentic">
+            <div class="card-top">
+              <span class="card-num">LIVE REPOSITORY</span>
+              <span class="badge badge-live">Live on GitHub</span>
+            </div>
+            <h3>BMW-task</h3>
+            <p>Technical assessment reference solutions featuring an LLM conversational chatbot (GPT-4o), binary classification pipeline, similar parts finder, and timestamp utilities.</p>
+            <ul class="card-points">
+              <li>Modular Python implementations across NLP &amp; LLM tasks</li>
+              <li>Similarity search for industrial parts matching</li>
+              <li>Clean repository layout and documented utilities</li>
+            </ul>
+            <div class="card-footer">
+              <div class="tag-row">
+                <span>Python</span><span>GPT-4o</span><span>Classification</span><span>Similarity</span>
+              </div>
+              <a class="repo-link" href="https://github.com/Chetan-sharma04/BMW-task" target="_blank" rel="noopener noreferrer">View Repo →</a>
+            </div>
+          </article>
+
+          <!-- Live Repo: Toptal-code -->
+          <article class="project-card live-card" data-tags="live">
+            <div class="card-top">
+              <span class="card-num">LIVE REPOSITORY</span>
+              <span class="badge badge-live">Live on GitHub</span>
+            </div>
+            <h3>Toptal-code</h3>
+            <p>Algorithmic problem-solving and production-minded Python coding challenges demonstrating clean abstractions and edge-case handling.</p>
+            <ul class="card-points">
+              <li>Core algorithms &amp; data structure implementations</li>
+              <li>Focus on time/space complexity and readability</li>
+            </ul>
+            <div class="card-footer">
+              <div class="tag-row">
+                <span>Python</span><span>Algorithms</span><span>Problem Solving</span>
+              </div>
+              <a class="repo-link" href="https://github.com/Chetan-sharma04/Toptal-code" target="_blank" rel="noopener noreferrer">View Repo →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Repository & Engineering Standards -->
+    <section id="standards" class="section section-alt">
+      <div class="container standards-grid">
+        <div>
+          <span class="section-kicker">ENGINEERING DISCIPLINE</span>
+          <h2>Built for 30-Second Architect Review</h2>
+          <p class="standards-lead">
+            Recruiters and principal engineers shouldn't have to read 5,000 lines of code to understand system boundaries. Every major repository follows a uniform production layout:
+          </p>
+          <ul class="checklist">
+            <li><strong>Problem &amp; Business Case:</strong> Clear operational context, SLAs, and non-goals.</li>
+            <li><strong>Architecture &amp; ADRs:</strong> Diagrams, sequence flows, and documented tradeoffs.</li>
+            <li><strong>Tests &amp; Evals:</strong> Unit, integration, and retrieval/hallucination benchmarks.</li>
+            <li><strong>Deployment &amp; CI/CD:</strong> Docker, Terraform/Kubernetes manifests, and GitHub Actions.</li>
+            <li><strong>IP Hygiene:</strong> Clean, independent reference code — zero proprietary employer IP.</li>
+          </ul>
+        </div>
+        <div class="code-window" aria-label="Standard repository structure">
+          <div class="code-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="code-title">flagship-repository-template/</span>
+          </div>
+          <pre><code>├── README.md              <span class="cmt"># Overview, diagram, benchmarks, quickstart</span>
+├── architecture/          <span class="cmt"># System topology &amp; sequence diagrams</span>
+├── docs/                  <span class="cmt"># ADRs &amp; scaling/cost tradeoffs</span>
+├── src/                   <span class="cmt"># Modular, type-checked Python services</span>
+├── tests/                 <span class="cmt"># Unit, integration &amp; RAG/agent evals</span>
+├── deployment/            <span class="cmt"># Docker, Kubernetes &amp; Terraform IaC</span>
+├── .github/workflows/     <span class="cmt"># Automated lint, test &amp; CI/CD gates</span>
+└── LICENSE                <span class="cmt"># Open-source license</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack & Open Source -->
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">CAPABILITIES</span>
+          <h2>Technology Stack &amp; Ecosystem Focus</h2>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card">
+            <h3>Agentic AI &amp; MCP</h3>
+            <p>LangGraph, Model Context Protocol (MCP), Tool Calling, Stateful Memory, Human-in-the-Loop Approvals, Retry &amp; Guardrail Patterns</p>
+          </div>
+          <div class="stack-card">
+            <h3>RAG &amp; Document AI</h3>
+            <p>Hybrid Search (BM25 + Dense Vectors), Cross-Encoder Reranking, pgvector, OCR &amp; Layout Parsing, Pydantic Validation</p>
+          </div>
+          <div class="stack-card">
+            <h3>Cloud &amp; Distributed Systems</h3>
+            <p>AWS (IoT, SageMaker, ECS, RDS), Azure AI, FastAPI, PostgreSQL, Kubernetes, Docker, Terraform, GitHub Actions</p>
+          </div>
+          <div class="stack-card">
+            <h3>Observability &amp; OSS Targets</h3>
+            <p>OpenTelemetry, Langfuse, Prometheus, Grafana, Eval Harnesses · Contributing across LangGraph, FastAPI, LlamaIndex, OTel &amp; pgvector</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section-alt">
+      <div class="container contact-box">
+        <div>
+          <span class="section-kicker">LET'S CONNECT</span>
+          <h2>Open to AI Architect &amp; Senior AI Engineer Roles</h2>
+          <p>Targeting impactful architecture and engineering leadership roles across Europe and globally.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:sharma.chetu04@gmail.com">Email Chetan</a>
+          <button id="copy-email" class="btn btn-secondary" type="button" data-email="sharma.chetu04@gmail.com">Copy Email</button>
+          <a class="btn btn-ghost" href="https://github.com/Chetan-sharma04" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Chetan Prakash Sharma · AI Architect &amp; Senior Agentic AI Engineer</span>
+      <span class="footer-links">
+        <a href="https://github.com/Chetan-sharma04/Chetan-sharma04" target="_blank" rel="noopener noreferrer">Profile README</a>
+        <span>·</span>
+        <a href="https://github.com/Chetan-sharma04" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>·</span>
+        <a href="mailto:sharma.chetu04@gmail.com">Email</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
