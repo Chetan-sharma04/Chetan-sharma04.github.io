@@ -88,16 +88,14 @@ a {
   letter-spacing: -0.02em;
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, var(--cyan), var(--indigo));
-  color: #070b14;
-  font-size: 0.85rem;
-  font-weight: 800;
+.brand-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--cyan);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16);
+  flex-shrink: 0;
 }
 
 .brand-role {
@@ -721,6 +719,38 @@ a {
   color: var(--text-muted);
 }
 
+.contact-profile {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 650px;
+}
+
+.contact-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--cyan);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.14);
+  flex-shrink: 0;
+}
+
+.contact-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--cyan);
+}
+
+.contact-meta a:hover {
+  text-decoration: underline;
+}
+
 .contact-actions {
   display: flex;
   flex-wrap: wrap;
@@ -778,5 +808,10 @@ a {
 
   .brand-role {
     display: none;
+  }
+
+  .contact-profile {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
