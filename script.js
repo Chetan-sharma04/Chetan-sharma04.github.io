@@ -169,14 +169,14 @@ const ARCHITECTURES = {
     pattern: 'Event-Driven + Agents + Predictive ML',
     summary:
       'Streaming vehicle telemetry and predictive maintenance platform pairing SageMaker numerical RUL predictions with LangGraph multi-agent reasoning, workshop coordination, and HITL dispatch approvals.',
-    tags: ['AWS IoT Core', 'ECS', 'SageMaker', 'RDS PostgreSQL', 'LangGraph', 'EKS / MSK Target'],
+    tags: ['AWS IoT Core', 'ECS', 'SageMaker', 'RDS PostgreSQL', 'LangGraph', 'WhatsApp API'],
     views: {
       hld: {
         label: '01. High-Level Architecture',
         decisions: [
           'Separates resume-backed AWS services (IoT Core, ECS, SageMaker, RDS) from the extended target streaming/agent platform (MSK, Flink, EKS, Bedrock).',
           'Agents consume SageMaker numerical failure risk & RUL predictions rather than estimating probabilities with an LLM.',
-          'ALB + WAF + Cognito enforce edge security and role-based approval boundaries.'
+          'Layer 07 User Channels connects Fleet Manager Dashboard, Workshop Portal, WhatsApp Integration (driver alerts & replies), and Email/SMS via SQS/EventBridge.'
         ],
         svg: buildFlowSvg({
           ariaLabel: 'FleetPulse Nexus High-Level Architecture',
@@ -189,17 +189,17 @@ const ARCHITECTURES = {
                 { title: '04 · Predictive ML', sub: 'Amazon SageMaker (Risk & RUL)', tone: 'emerald' }
               ]
             },
-            { nodes: [{ title: '05 · Agentic Control Plane', sub: 'LangGraph Supervisor · Specialist Agents · Guardrails · HITL Gate', tone: 'cyan' }] },
-            { nodes: [{ title: '06 · Channels & FastAPI Runtime', sub: 'Amazon ECS / EKS · Fleet Dashboard · Workshop Portal · Alerts', tone: 'amber' }] }
+            { nodes: [{ title: '05 · Agentic Control Plane', sub: 'LangGraph Supervisor · Alert Agent · Guardrails · HITL Gate · Action Executor', tone: 'cyan' }] },
+            { nodes: [{ title: '06–07 · Runtime & User Channels', sub: 'ECS / EKS · Fleet Dashboard · Workshop Portal · WhatsApp · Email / SMS', tone: 'amber' }] }
           ]
         })
       },
       component: {
         label: '02. Multi-Agent Architecture',
         decisions: [
-          'Seven specialized roles: Vehicle Health, Risk Analysis, Root Cause, Maintenance Planning, Workshop Coordination, Alert Agent, and Fleet Copilot.',
+          'Seven specialized roles: Vehicle Health, Risk Analysis, Root Cause, Maintenance Planning, Workshop Coordination, Alert Agent (WhatsApp/Email/SMS), and Fleet Copilot.',
           'Unified DTC Taxonomy + pgvector repair history ground every root-cause and parts recommendation.',
-          'Action Executor runs only after explicit Human Approval Gate sign-off.'
+          'Action Executor triggers workshop booking and dispatches two-way WhatsApp driver notifications only after Human Approval Gate sign-off.'
         ],
         svg: buildFlowSvg({
           ariaLabel: 'FleetPulse Multi-Agent Architecture',
@@ -209,11 +209,11 @@ const ARCHITECTURES = {
               nodes: [
                 { title: 'Vehicle Health & Risk', sub: 'DTCs + SageMaker RUL', tone: 'indigo' },
                 { title: 'Root Cause & Planning', sub: 'pgvector Repair History', tone: 'indigo' },
-                { title: 'Workshop & Alert', sub: 'Slots · Parts · Driver', tone: 'indigo' }
+                { title: 'Workshop & Alert Agent', sub: 'Slots · WhatsApp · Email/SMS', tone: 'indigo' }
               ]
             },
             { nodes: [{ title: 'Human Approval Gate', sub: 'Approve · Reject · Modify Maintenance Plan', tone: 'amber' }] },
-            { nodes: [{ title: 'Action Executor & Fleet Copilot', sub: 'Workshop Booking · Driver Notification · RDS Audit', tone: 'emerald' }] }
+            { nodes: [{ title: 'Action Executor & Notification Bus', sub: 'Workshop Booking -> WhatsApp Driver Alert -> RDS Audit', tone: 'emerald' }] }
           ]
         })
       },
@@ -237,8 +237,9 @@ const ARCHITECTURES = {
       workflow: {
         label: '04. End-to-End Maintenance Workflow',
         decisions: [
-          'End-to-end closed loop from telemetry fault to workshop scheduling and driver notification.',
-          'Idempotent event handling prevents duplicate work orders during intermittent connectivity.'
+          'End-to-end closed loop from telemetry fault to workshop scheduling and two-way WhatsApp driver notifications.',
+          'Action Executor dispatches alerts via WhatsApp, captures driver confirmation/ETA replies, and updates the maintenance case in RDS PostgreSQL.',
+          'Idempotent event handling prevents duplicate work orders or repeated WhatsApp messages.'
         ],
         svg: buildFlowSvg({
           ariaLabel: 'FleetPulse Maintenance Workflow',
@@ -246,7 +247,7 @@ const ARCHITECTURES = {
             { nodes: [{ title: '1. Telemetry & Risk Scoring', sub: 'IoT Core -> Stream State -> SageMaker RUL Score', tone: 'cyan' }] },
             { nodes: [{ title: '2. Repair History & Planning', sub: 'pgvector Lookup + Multi-Agent Maintenance Plan', tone: 'indigo' }] },
             { nodes: [{ title: '3. Fleet Manager HITL Review', sub: 'Approve / Reject / Modify via Dashboard', tone: 'amber' }] },
-            { nodes: [{ title: '4. Execution & Case Closure', sub: 'Book Workshop -> Notify Driver -> Persist RDS Audit', tone: 'emerald' }] }
+            { nodes: [{ title: '4. Action Executor -> WhatsApp Driver Loop', sub: 'Book Workshop -> WhatsApp Notify Driver -> Capture Reply -> RDS Case Update', tone: 'emerald' }] }
           ]
         })
       },
@@ -254,7 +255,7 @@ const ARCHITECTURES = {
         label: '05. AWS Deployment Inventory',
         decisions: [
           'Clearly distinguishes resume-backed AWS services from HTML target-architecture components.',
-          'LLM provider remains configurable (OpenAI GPT-4o API or Amazon Bedrock reference).'
+          'SQS / EventBridge decouples Action Executor from WhatsApp Business API & Email/SMS notification delivery.'
         ],
         inventory: [
           ['AWS IoT Core', 'Vehicle telemetry ingestion', 'Resume-Backed'],
@@ -263,6 +264,7 @@ const ARCHITECTURES = {
           ['Amazon RDS PostgreSQL', 'Fleet state, maintenance cases & audit trail', 'Resume-Backed'],
           ['Amazon MSK + Managed Flink', 'Kafka streaming & stateful stream processing', 'Target Design'],
           ['Amazon EKS + Bedrock / GPT-4o', 'LangGraph multi-agent runtime & LLM inference', 'Target Design'],
+          ['SQS / EventBridge + WhatsApp Integration', 'Async action dispatch, WhatsApp driver alerts & reply webhook', 'Target Design'],
           ['pgvector + S3 + DynamoDB', 'Repair-history RAG, data lake & idempotency', 'Target Design'],
           ['Cognito + ALB/WAF + CloudWatch/Langfuse', 'RBAC, edge security & full observability', 'Target Design']
         ]
