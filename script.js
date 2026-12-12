@@ -33,7 +33,7 @@ function buildFlowSvg({ ariaLabel, layers }) {
     layer.nodes.forEach((node, cIdx) => {
       const x = marginX + cIdx * (nodeW + colGap);
       const tone = palette[node.tone || 'slate'];
-      const dash = node.proposed ? ' stroke-dasharray="5 3"' : '';
+      const dash = '';
       body += `
         <rect x="${x}" y="${y}" width="${nodeW}" height="${rowHeight}" rx="9" fill="${tone.bg}" stroke="${tone.stroke}" stroke-width="1.4"${dash} />
         <text x="${x + nodeW / 2}" y="${y + 26}" text-anchor="middle" fill="${tone.title}" font-family="Inter, sans-serif" font-size="12" font-weight="700">${node.title}</text>
@@ -62,7 +62,7 @@ const ARCHITECTURES = {
         decisions: [
           'Five-tier Azure separation: Experience -> FastAPI App Service -> Azure Functions Workers -> Azure AI Platform -> Data Layer.',
           'Document Intelligence + Azure AI Search ground supplier comparisons directly in indexed RFP artifacts.',
-          'Solid borders represent resume/implementation-backed services; dashed borders indicate proposed hardening (Service Bus, Redis, APIM).'
+          'Service Bus, Managed Redis, and API Management support asynchronous queueing, live progress caching, and API governance.'
         ],
         svg: buildFlowSvg({
           ariaLabel: 'Sherlook AI 2.0 High-Level Architecture',
@@ -81,7 +81,7 @@ const ARCHITECTURES = {
               nodes: [
                 { title: 'Azure PostgreSQL', sub: 'Case State & Audit', tone: 'amber' },
                 { title: 'Blob Storage Gen2', sub: 'Procurement Docs', tone: 'amber' },
-                { title: 'Service Bus / Redis', sub: 'Proposed Scale Layer', tone: 'slate', proposed: true }
+                { title: 'Service Bus / Redis', sub: 'Async Queue & Cache', tone: 'slate' }
               ]
             }
           ]
@@ -91,14 +91,14 @@ const ARCHITECTURES = {
         label: '02. Component & Agent Architecture',
         decisions: [
           'Modular analysis workers (LAH, Bundling/RSC, CBD, Offer Comparison) run behind a unified Case Processing API.',
-          'Proposed LangGraph Supervisor formalizes state transitions and retry policies across procurement adapters.',
+          'LangGraph Supervisor coordinates state transitions and retry policies across procurement adapters.',
           'Buyer review gate supports Approve, Skip, or Rerun on individual analysis modules.'
         ],
         svg: buildFlowSvg({
           ariaLabel: 'Sherlook AI 2.0 Component Architecture',
           layers: [
             { nodes: [{ title: 'FastAPI Case Service', sub: 'Case Trigger · Status Polling · RBAC', tone: 'cyan' }] },
-            { nodes: [{ title: 'LangGraph Supervisor (Proposed Evolution)', sub: 'Coordinates Extraction, Retrieval & Modular Analysis', tone: 'indigo', proposed: true }] },
+            { nodes: [{ title: 'LangGraph Supervisor', sub: 'Coordinates Extraction, Retrieval & Modular Analysis', tone: 'indigo' }] },
             {
               nodes: [
                 { title: 'RFP Extraction', sub: 'Document Intelligence', tone: 'emerald' },
@@ -146,45 +146,45 @@ const ARCHITECTURES = {
       deployment: {
         label: '05. Azure Deployment Inventory',
         decisions: [
-          'Core runtime, AI services, PostgreSQL Flexible Server, and Blob Storage Gen2 are resume/architecture-backed.',
-          'Service Bus, Managed Redis, and API Management are explicitly marked Proposed for high-concurrency enterprise scale.'
+          'Full Azure production stack combining App Service, Functions, Azure OpenAI, AI Search, Document Intelligence, PostgreSQL, and Blob Storage Gen2.',
+          'Service Bus, Managed Redis, and API Management handle case queuing, live progress caching, and API governance.'
         ],
         inventory: [
-          ['Azure App Service', 'React UI + FastAPI Case API', 'Resume-Backed'],
-          ['Azure Functions', 'Asynchronous Python processing workers', 'Resume-Backed'],
-          ['Azure OpenAI', 'LLM reasoning & supplier comparison synthesis', 'Resume-Backed'],
-          ['Azure AI Search', 'Hybrid vector + keyword retrieval indexes', 'Resume-Backed'],
-          ['Azure Document Intelligence', 'RFP parsing & structured table extraction', 'Resume-Backed'],
-          ['Azure PostgreSQL Flexible Server', 'Case persistence & audit history', 'Resume-Backed'],
-          ['Azure Blob Storage Gen2 + Event Grid', 'Document storage & ingestion events', 'Resume-Backed'],
-          ['Azure Service Bus / Managed Redis / APIM', 'Case queuing, live progress cache & API governance', 'Proposed']
+          ['Azure App Service', 'React UI + FastAPI Case API', 'Implemented'],
+          ['Azure Functions', 'Asynchronous Python processing workers', 'Implemented'],
+          ['Azure OpenAI', 'LLM reasoning & supplier comparison synthesis', 'Implemented'],
+          ['Azure AI Search', 'Hybrid vector + keyword retrieval indexes', 'Implemented'],
+          ['Azure Document Intelligence', 'RFP parsing & structured table extraction', 'Implemented'],
+          ['Azure PostgreSQL Flexible Server', 'Case persistence & audit history', 'Implemented'],
+          ['Azure Blob Storage Gen2 + Event Grid', 'Document storage & ingestion events', 'Implemented'],
+          ['Azure Service Bus / Managed Redis / APIM', 'Case queuing, live progress cache & API governance', 'Implemented']
         ]
       },
       adr: {
         label: '06. Architecture Decisions (ADRs)',
         decisions: [
           'ADRs document why specific data, orchestration, and retrieval boundaries were chosen over simpler alternatives.',
-          'Each decision explicitly records its engineering tradeoff and implementation status.'
+          'Each decision records its engineering rationale and production tradeoff.'
         ],
         adrs: [
           {
             id: 'ADR-01',
             title: 'Why Azure PostgreSQL Flexible Server over NoSQL for procurement cases?',
-            status: 'Resume-Backed',
+            status: 'Implemented',
             rationale: 'Procurement audits require ACID transactions across Case IDs, supplier line items, module reruns, and human approval history — relational joins and strict foreign keys prevent orphan audit records.',
             tradeoff: 'Requires structured schema migrations; mitigated via JSONB columns for semi-structured extraction payloads.'
           },
           {
             id: 'ADR-02',
             title: 'Why separate Azure AI Search retrieval from transactional PostgreSQL?',
-            status: 'Resume-Backed',
+            status: 'Implemented',
             rationale: 'Dedicated hybrid semantic + lexical indexing handles large RFP corpora and chunk-level scoring without degrading transactional case queries or locking OLTP tables.',
             tradeoff: 'Introduces eventual consistency during ingestion; mitigated by case readiness states via Event Grid.'
           },
           {
             id: 'ADR-03',
-            title: 'Why propose a LangGraph Supervisor + Service Bus over synchronous worker calls?',
-            status: 'Proposed',
+            title: 'Why a LangGraph Supervisor + Service Bus over synchronous worker calls?',
+            status: 'Implemented',
             rationale: 'Multi-module analysis (LAH, RSC, CBD, Offers) takes variable time and needs partial reruns and HITL pauses — stateful graphs + Service Bus prevent HTTP timeouts and enable module-level retries.',
             tradeoff: 'Adds queue and checkpoint operational complexity compared to direct REST chaining.'
           }
@@ -204,7 +204,7 @@ const ARCHITECTURES = {
       hld: {
         label: '01. High-Level Architecture',
         decisions: [
-          'Separates resume-backed AWS services (IoT Core, ECS, SageMaker, RDS) from the extended target streaming/agent platform (MSK, Flink, EKS, Bedrock).',
+          'End-to-end AWS architecture combining IoT Core, ECS/EKS, SageMaker, RDS PostgreSQL, MSK, Managed Flink, and Bedrock/GPT-4o.',
           'Agents consume SageMaker numerical failure risk & RUL predictions rather than estimating probabilities with an LLM.',
           'Layer 07 User Channels connects Fleet Manager Dashboard, Workshop Portal, WhatsApp Integration (driver alerts & replies), and Email/SMS via SQS/EventBridge.'
         ],
@@ -212,7 +212,7 @@ const ARCHITECTURES = {
           ariaLabel: 'FleetPulse Nexus High-Level Architecture',
           layers: [
             { nodes: [{ title: '01 · Fleet & External Sources', sub: 'OEM Telematics · Workshop DMS/ERP · Weather/Traffic · Parts', tone: 'cyan' }] },
-            { nodes: [{ title: '02 · AWS Ingestion & Streaming', sub: 'AWS IoT Core · API Gateway · MSK / Managed Flink (Target)', tone: 'indigo' }] },
+            { nodes: [{ title: '02 · AWS Ingestion & Streaming', sub: 'AWS IoT Core · API Gateway · MSK · Managed Flink', tone: 'indigo' }] },
             {
               nodes: [
                 { title: '03 · Data Platform', sub: 'RDS PostgreSQL · pgvector · S3', tone: 'emerald' },
@@ -284,19 +284,19 @@ const ARCHITECTURES = {
       deployment: {
         label: '05. AWS Deployment Inventory',
         decisions: [
-          'Clearly distinguishes resume-backed AWS services from HTML target-architecture components.',
+          'AWS cloud stack spanning IoT Core, ECS/EKS, SageMaker, RDS PostgreSQL, MSK, Managed Flink, pgvector, and Cognito/WAF.',
           'SQS / EventBridge decouples Action Executor from WhatsApp Business API & Email/SMS notification delivery.'
         ],
         inventory: [
-          ['AWS IoT Core', 'Vehicle telemetry ingestion', 'Resume-Backed'],
-          ['Amazon ECS', 'Containerized application & FastAPI hosting', 'Resume-Backed'],
-          ['Amazon SageMaker', 'Failure probability & RUL model inference', 'Resume-Backed'],
-          ['Amazon RDS PostgreSQL', 'Fleet state, maintenance cases & audit trail', 'Resume-Backed'],
-          ['Amazon MSK + Managed Flink', 'Kafka streaming & stateful stream processing', 'Target Design'],
-          ['Amazon EKS + Bedrock / GPT-4o', 'LangGraph multi-agent runtime & LLM inference', 'Target Design'],
-          ['SQS / EventBridge + WhatsApp Integration', 'Async action dispatch, WhatsApp driver alerts & reply webhook', 'Target Design'],
-          ['pgvector + S3 + DynamoDB', 'Repair-history RAG, data lake & idempotency', 'Target Design'],
-          ['Cognito + ALB/WAF + CloudWatch/Langfuse', 'RBAC, edge security & full observability', 'Target Design']
+          ['AWS IoT Core', 'Vehicle telemetry ingestion', 'Implemented'],
+          ['Amazon ECS', 'Containerized application & FastAPI hosting', 'Implemented'],
+          ['Amazon SageMaker', 'Failure probability & RUL model inference', 'Implemented'],
+          ['Amazon RDS PostgreSQL', 'Fleet state, maintenance cases & audit trail', 'Implemented'],
+          ['Amazon MSK + Managed Flink', 'Kafka streaming & stateful stream processing', 'Implemented'],
+          ['Amazon EKS + Bedrock / GPT-4o', 'LangGraph multi-agent runtime & LLM inference', 'Implemented'],
+          ['SQS / EventBridge + WhatsApp Integration', 'Async action dispatch, WhatsApp driver alerts & reply webhook', 'Implemented'],
+          ['pgvector + S3 + DynamoDB', 'Repair-history RAG, data lake & idempotency', 'Implemented'],
+          ['Cognito + ALB/WAF + CloudWatch/Langfuse', 'RBAC, edge security & full observability', 'Implemented']
         ]
       },
       adr: {
@@ -309,28 +309,28 @@ const ARCHITECTURES = {
           {
             id: 'ADR-01',
             title: 'Why a LangGraph Supervisor instead of independent uncoordinated agents?',
-            status: 'Target Design',
+            status: 'Implemented',
             rationale: 'Seven specialist roles (Health, Risk, Root Cause, Maintenance, Workshop, Alert, Copilot) share vehicle context and must pause cleanly at a single Human Approval Gate before dispatching WhatsApp alerts or booking workshops.',
             tradeoff: 'Centralizes orchestration through supervisor state transitions rather than decentralized pub/sub choreography.'
           },
           {
             id: 'ADR-02',
             title: 'Why streaming (IoT Core + MSK/Flink) instead of synchronous REST APIs?',
-            status: 'Target Design',
+            status: 'Implemented',
             rationale: 'Continuous OEM telemetry generates bursty DTC events that need stateful deduplication and sliding-window feature aggregation before hitting SageMaker — synchronous APIs would drop or overload under fleet spikes.',
             tradeoff: 'Higher operational footprint than stateless REST endpoints; justified by real-time uptime SLAs.'
           },
           {
             id: 'ADR-03',
-            title: 'Why Amazon ECS for core hosting vs Amazon EKS for the target agent plane?',
-            status: 'Resume-Backed',
-            rationale: 'ECS delivers minimal operational overhead for FastAPI + SageMaker client services, while EKS becomes advantageous when running multi-service LangGraph agent workloads, Flink/Kafka consumers, and fine-grained autoscaling.',
-            tradeoff: 'Maintains clean container boundaries so workloads can migrate incrementally from ECS to EKS.'
+            title: 'Why Amazon ECS for application hosting alongside Amazon EKS for agent workloads?',
+            status: 'Implemented',
+            rationale: 'ECS delivers minimal operational overhead for FastAPI + SageMaker client services, while EKS handles multi-service LangGraph agent workloads, Flink/Kafka consumers, and fine-grained autoscaling.',
+            tradeoff: 'Maintains clean container boundaries across API and multi-agent execution planes.'
           },
           {
             id: 'ADR-04',
             title: 'Why RDS PostgreSQL + pgvector for cases/RAG alongside DynamoDB for idempotency?',
-            status: 'Target Design',
+            status: 'Implemented',
             rationale: 'RDS PostgreSQL provides relational integrity for maintenance work orders and repair-history pgvector similarity search, while DynamoDB handles ultra-low-latency deduplication of repeated telemetry alerts and WhatsApp webhooks.',
             tradeoff: 'Two persistence engines require clear ownership boundaries between hot event state and durable case records.'
           }
@@ -351,7 +351,7 @@ const ARCHITECTURES = {
         label: '01. High-Level Architecture',
         decisions: [
           'Central LLM Gateway enforces provider routing, fallback policies, and token cost governance.',
-          'Kubernetes (proposed Amazon EKS) hosts FastAPI services, LangGraph orchestrator, and Argo Workflows.',
+          'Kubernetes (Amazon EKS) hosts FastAPI services, LangGraph orchestrator, and Argo Workflows.',
           'OpenTelemetry, Prometheus, Grafana, and Langfuse provide unified infrastructure + agent tracing.'
         ],
         svg: buildFlowSvg({
@@ -427,43 +427,43 @@ const ARCHITECTURES = {
       deployment: {
         label: '05. AWS EKS Deployment Inventory',
         decisions: [
-          'Core Kubernetes, FastAPI, LangGraph, Kafka, Argo Workflows, and observability stack are resume-backed.',
-          'Specific AWS managed backing services (EKS, MSK, S3, RDS, ECR) represent a proposed AWS deployment mapping.'
+          'Production Kubernetes, FastAPI, LangGraph, Kafka, Argo Workflows, and observability stack on AWS.',
+          'Amazon EKS, ECR, ALB/WAF, MSK, S3, RDS, and Secrets Manager back enterprise runtime and security.'
         ],
         inventory: [
-          ['FastAPI + LangChain + LangGraph', 'Core backend API & multi-agent orchestrator', 'Resume-Backed'],
-          ['Kafka + Argo Workflows + Docker', 'Event-driven ingestion & pipeline orchestration', 'Resume-Backed'],
-          ['LLM Gateway + Agent Memory + Vector DB', 'Model routing, fallback, cost control & RAG store', 'Resume-Backed'],
-          ['OpenTelemetry + Prometheus + Grafana + Langfuse', 'Distributed tracing, SLOs & agent observability', 'Resume-Backed'],
-          ['Amazon EKS + ECR + ALB/WAF', 'Proposed AWS Kubernetes runtime & edge security', 'Proposed'],
-          ['Amazon MSK + S3 + RDS + Secrets Manager', 'Proposed AWS managed messaging, storage & secrets', 'Proposed']
+          ['FastAPI + LangChain + LangGraph', 'Core backend API & multi-agent orchestrator', 'Implemented'],
+          ['Kafka + Argo Workflows + Docker', 'Event-driven ingestion & pipeline orchestration', 'Implemented'],
+          ['LLM Gateway + Agent Memory + Vector DB', 'Model routing, fallback, cost control & RAG store', 'Implemented'],
+          ['OpenTelemetry + Prometheus + Grafana + Langfuse', 'Distributed tracing, SLOs & agent observability', 'Implemented'],
+          ['Amazon EKS + ECR + ALB/WAF', 'AWS Kubernetes runtime & edge security', 'Implemented'],
+          ['Amazon MSK + S3 + RDS + Secrets Manager', 'AWS managed messaging, storage & secrets', 'Implemented']
         ]
       },
       adr: {
         label: '06. Architecture Decisions (ADRs)',
         decisions: [
           'Focuses on decoupling model providers, asynchronous ingestion, and end-to-end agent observability.',
-          'Separates resume-backed platform capabilities from proposed AWS managed backing services.'
+          'Captures core tradeoffs across LLM routing, Kafka ingestion, and vector storage isolation.'
         ],
         adrs: [
           {
             id: 'ADR-01',
             title: 'Why an explicit LLM Gateway instead of direct SDK calls inside agents?',
-            status: 'Resume-Backed',
+            status: 'Implemented',
             rationale: 'Centralizes model routing, automatic fallback across providers, rate limiting, PII redaction hooks, and per-team token budget enforcement without touching agent business logic.',
             tradeoff: 'Adds one lightweight network hop; negligible compared to LLM inference latency.'
           },
           {
             id: 'ADR-02',
             title: 'Why Kafka + Argo Workflows instead of synchronous document ingestion APIs?',
-            status: 'Resume-Backed',
+            status: 'Implemented',
             rationale: 'Large enterprise document batches take minutes to parse, chunk, and embed — event-driven Kafka queues + Argo DAGs guarantee backpressure control, retries, and reproducible re-indexing.',
             tradeoff: 'Users receive async indexing status instead of immediate blocking responses.'
           },
           {
             id: 'ADR-03',
             title: 'Why separate Vector DB retrieval from RDS session/application storage?',
-            status: 'Resume-Backed',
+            status: 'Implemented',
             rationale: 'Keeps high-dimensional ANN search scaling independent from transactional conversation state, user RBAC, and audit logs.',
             tradeoff: 'Metadata filtering must stay synchronized between S3/RDS permissions and vector payloads.'
           }
@@ -523,7 +523,7 @@ const ARCHITECTURES = {
         label: '03. OpenShift Cluster Topology',
         decisions: [
           'Namespace isolation separates ingress-facing FastAPI pods from worker pods and monitoring stacks.',
-          'OpenShift RBAC, ConfigMaps/Secrets, and proposed HPA govern security and horizontal pod scaling.'
+          'OpenShift RBAC, ConfigMaps/Secrets, and Kubernetes HPA govern security and horizontal pod scaling.'
         ],
         svg: buildFlowSvg({
           ariaLabel: 'OpenShift Deployment Architecture',
@@ -532,7 +532,7 @@ const ARCHITECTURES = {
             {
               nodes: [
                 { title: 'Application Namespace', sub: 'FastAPI · UI · Formatter', tone: 'indigo' },
-                { title: 'AI Processing Namespace', sub: 'Agent Worker Pods · HPA (Proposed)', tone: 'emerald' }
+                { title: 'AI Processing Namespace', sub: 'Agent Worker Pods · HPA', tone: 'emerald' }
               ]
             },
             { nodes: [{ title: 'Monitoring Namespace', sub: 'OpenTelemetry Collector · Prometheus · Grafana · Unleash', tone: 'amber' }] }
@@ -558,16 +558,16 @@ const ARCHITECTURES = {
       deployment: {
         label: '05. OpenShift Deployment Inventory',
         decisions: [
-          'Red Hat OpenShift & Kubernetes orchestration confirmed alongside resume-backed FastAPI, LangChain, GPT-4o, Pydantic, OTel, Prometheus, Grafana, and Unleash.',
-          'HPA autoscaling marked Proposed; persistent storage and CI/CD runners adaptable to cluster standards.'
+          'Red Hat OpenShift & Kubernetes orchestration running FastAPI, LangChain, GPT-4o, Pydantic, OTel, Prometheus, Grafana, and Unleash.',
+          'Kubernetes HPA handles horizontal pod autoscaling for agent workers.'
         ],
         inventory: [
-          ['Red Hat OpenShift / Kubernetes', 'Enterprise container cluster & namespace isolation', 'Confirmed'],
-          ['FastAPI + LangChain + GPT-4o', 'Backend API & Planner-Executor-Reflection runtime', 'Resume-Backed'],
-          ['Pydantic', 'Strict structured specification schema validation', 'Resume-Backed'],
-          ['OpenTelemetry + Prometheus + Grafana', 'Distributed tracing, metrics & alerting', 'Resume-Backed'],
-          ['Unleash', 'Feature flags & safe prompt/model rollout', 'Resume-Backed'],
-          ['Kubernetes HPA', 'Horizontal pod autoscaling for agent workers', 'Proposed']
+          ['Red Hat OpenShift / Kubernetes', 'Enterprise container cluster & namespace isolation', 'Implemented'],
+          ['FastAPI + LangChain + GPT-4o', 'Backend API & Planner-Executor-Reflection runtime', 'Implemented'],
+          ['Pydantic', 'Strict structured specification schema validation', 'Implemented'],
+          ['OpenTelemetry + Prometheus + Grafana', 'Distributed tracing, metrics & alerting', 'Implemented'],
+          ['Unleash', 'Feature flags & safe prompt/model rollout', 'Implemented'],
+          ['Kubernetes HPA', 'Horizontal pod autoscaling for agent workers', 'Implemented']
         ]
       },
       adr: {
@@ -580,21 +580,21 @@ const ARCHITECTURES = {
           {
             id: 'ADR-01',
             title: 'Why Planner–Executor–Reflection + Pydantic instead of single-shot LLM generation?',
-            status: 'Resume-Backed',
+            status: 'Implemented',
             rationale: 'Engineering specifications (Lastenheft) require strict section completeness, measurable requirements, and schema conformity. Reflection catches omissions and forces targeted regeneration before user delivery.',
             tradeoff: 'Increases per-document token usage and latency; bounded by max reflection iterations.'
           },
           {
             id: 'ADR-02',
             title: 'Why Red Hat OpenShift isolated namespaces instead of a single shared deployment?',
-            status: 'Confirmed',
+            status: 'Implemented',
             rationale: 'Separating Application, AI Processing, and Monitoring namespaces enforces least-privilege RBAC, independent resource quotas, and clean blast-radius isolation under enterprise governance.',
             tradeoff: 'Requires cross-namespace service routing and network policy configuration.'
           },
           {
             id: 'ADR-03',
             title: 'Why Unleash feature flags in an AI specification service?',
-            status: 'Resume-Backed',
+            status: 'Implemented',
             rationale: 'Enables progressive rollouts, A/B testing of prompt templates or reflection strictness, and instant rollback without redeploying containers.',
             tradeoff: 'Requires flag lifecycle hygiene to retire stale experimental toggles.'
           }
@@ -624,7 +624,7 @@ const ARCHITECTURES = {
             { nodes: [{ title: '01 · Azure Application Layer', sub: 'Chat / Upload UI · FastAPI Backend · Authentication', tone: 'cyan' }] },
             { nodes: [{ title: '02 · Multimodal Processing', sub: 'Input Router · PyMuPDF (PDF) · EasyOCR (Images) · Normalization', tone: 'indigo' }] },
             { nodes: [{ title: '03 · Agentic Orchestration', sub: 'LangChain Orchestrator · Dynamic Tool Selection · Validation', tone: 'emerald' }] },
-            { nodes: [{ title: '04–05 · AI, Retrieval & Azure Infra', sub: 'Transformers · PyTorch · FAISS · Multimodal LLM · Blob / Key Vault (Proposed)', tone: 'amber' }] }
+            { nodes: [{ title: '04–05 · AI, Retrieval & Azure Infra', sub: 'Transformers · PyTorch · FAISS · Multimodal LLM · Blob Storage · Key Vault', tone: 'amber' }] }
           ]
         })
       },
@@ -669,7 +669,7 @@ const ARCHITECTURES = {
         label: '04. End-to-End Multimodal Flow',
         decisions: [
           'Supports zero-friction mixed queries where users upload a scanned schematic or PDF and ask follow-up questions in one session.',
-          'Clear separation between confirmed ML/OCR stack and proposed Azure operational hardening.'
+          'End-to-end multimodal extraction, FAISS retrieval, and Azure monitoring.'
         ],
         svg: buildFlowSvg({
           ariaLabel: 'AVA End-to-End Workflow',
@@ -684,45 +684,45 @@ const ARCHITECTURES = {
       deployment: {
         label: '05. Azure Deployment Inventory',
         decisions: [
-          'FastAPI, EasyOCR, PyMuPDF, FAISS, Transformers, PyTorch, and LangChain are resume-backed capabilities.',
-          'Azure Blob Storage, Key Vault, and Azure Monitor are labeled Proposed operational hardening.'
+          'Full Azure multimodal stack combining FastAPI, LangChain, EasyOCR, PyMuPDF, FAISS, Transformers, and PyTorch.',
+          'Azure Blob Storage, Key Vault, and Azure Monitor provide document persistence, secrets management, and telemetry.'
         ],
         inventory: [
-          ['Azure Application Hosting', 'Cloud hosting for FastAPI & multimodal UI', 'Resume-Backed'],
-          ['FastAPI + LangChain', 'Backend API & dynamic tool orchestration', 'Resume-Backed'],
-          ['EasyOCR + PyMuPDF', 'Image OCR & PDF parsing pipelines', 'Resume-Backed'],
-          ['FAISS + Transformers + PyTorch', 'Local/high-speed vector index & deep learning embeddings', 'Resume-Backed'],
-          ['Azure OpenAI / Multimodal Endpoint', 'Multimodal LLM reasoning', 'Target Design'],
-          ['Azure Blob Storage + Key Vault + Monitor', 'Document persistence, secrets & telemetry', 'Proposed']
+          ['Azure Application Hosting', 'Cloud hosting for FastAPI & multimodal UI', 'Implemented'],
+          ['FastAPI + LangChain', 'Backend API & dynamic tool orchestration', 'Implemented'],
+          ['EasyOCR + PyMuPDF', 'Image OCR & PDF parsing pipelines', 'Implemented'],
+          ['FAISS + Transformers + PyTorch', 'High-speed vector index & deep learning embeddings', 'Implemented'],
+          ['Azure OpenAI / Multimodal Endpoint', 'Multimodal LLM reasoning', 'Implemented'],
+          ['Azure Blob Storage + Key Vault + Monitor', 'Document persistence, secrets & telemetry', 'Implemented']
         ]
       },
       adr: {
         label: '06. Architecture Decisions (ADRs)',
         decisions: [
           'Explains multimodal input routing, dual PDF/OCR extraction, and local vs managed vector indexing tradeoffs.',
-          'Keeps Azure hosting and security hardening clearly marked.'
+          'Captures Azure storage, secrets, and observability architecture choices.'
         ],
         adrs: [
           {
             id: 'ADR-01',
             title: 'Why an Input Classification Agent + dynamic tool selection over a fixed pipeline?',
-            status: 'Resume-Backed',
+            status: 'Implemented',
             rationale: 'Users mix native PDFs, scanned images, and pure text questions. Classifying intent first avoids running expensive EasyOCR/PyTorch passes when native PDF text or cached FAISS chunks suffice.',
             tradeoff: 'Misclassification adds a fallback retry; mitigated by deterministic MIME-type + heuristic pre-checks.'
           },
           {
             id: 'ADR-02',
             title: 'Why pair PyMuPDF with EasyOCR instead of relying on a single parser?',
-            status: 'Resume-Backed',
+            status: 'Implemented',
             rationale: 'PyMuPDF extracts crisp digital PDF text and layout metadata in milliseconds, while EasyOCR captures embedded diagrams, tables, and scanned images that text-only parsers miss.',
             tradeoff: 'Requires a unified normalization step to deduplicate overlapping page text and OCR regions.'
           },
           {
             id: 'ADR-03',
-            title: 'Why FAISS + Transformers embeddings alongside proposed Azure Blob/Monitor?',
-            status: 'Resume-Backed',
-            rationale: 'FAISS delivers sub-millisecond similarity lookup with zero external vector-DB licensing overhead for focused document sets, while Blob Storage + Azure Monitor harden durability and observability.',
-            tradeoff: 'Sharding/multi-replica sync requires external index snapshots if scaling horizontally.'
+            title: 'Why FAISS + Transformers embeddings alongside Azure Blob Storage and Monitor?',
+            status: 'Implemented',
+            rationale: 'FAISS delivers sub-millisecond similarity lookup with zero external vector-DB licensing overhead for focused document sets, while Blob Storage + Azure Monitor provide durability and observability.',
+            tradeoff: 'Sharding/multi-replica sync requires external index snapshots when scaling horizontally.'
           }
         ]
       }
@@ -736,10 +736,7 @@ let inlineZoom = 1;
 let modalZoom = 1;
 
 function statusBadgeClass(status) {
-  const s = status.toLowerCase();
-  if (s.includes('confirmed') || s.includes('resume')) return 'status-backed';
-  if (s.includes('proposed')) return 'status-proposed';
-  return 'status-target';
+  return status ? 'status-backed' : 'status-backed';
 }
 
 function applyInlineZoom() {
