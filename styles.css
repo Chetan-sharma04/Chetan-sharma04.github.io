@@ -1036,6 +1036,39 @@ a {
   gap: 1rem;
 }
 
+.outcomes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.outcome-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.outcome-metric {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--emerald);
+  line-height: 1.1;
+  margin-bottom: 0.45rem;
+}
+
+.outcome-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.outcome-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-soft);
+}
+
 /* Filters & Project Cards */
 .filter-bar {
   display: flex;
@@ -1426,7 +1459,8 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .adr-spotlight-grid {
+  .adr-spotlight-grid,
+  .outcomes-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1453,6 +1487,7 @@ a {
   .stack-grid,
   .hero-metrics,
   .adr-spotlight-grid,
+  .outcomes-grid,
   .topology-layers .topo-split {
     grid-template-columns: 1fr;
   }
