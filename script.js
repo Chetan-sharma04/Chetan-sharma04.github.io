@@ -159,6 +159,36 @@ const ARCHITECTURES = {
           ['Azure Blob Storage Gen2 + Event Grid', 'Document storage & ingestion events', 'Resume-Backed'],
           ['Azure Service Bus / Managed Redis / APIM', 'Case queuing, live progress cache & API governance', 'Proposed']
         ]
+      },
+      adr: {
+        label: '06. Architecture Decisions (ADRs)',
+        decisions: [
+          'ADRs document why specific data, orchestration, and retrieval boundaries were chosen over simpler alternatives.',
+          'Each decision explicitly records its engineering tradeoff and implementation status.'
+        ],
+        adrs: [
+          {
+            id: 'ADR-01',
+            title: 'Why Azure PostgreSQL Flexible Server over NoSQL for procurement cases?',
+            status: 'Resume-Backed',
+            rationale: 'Procurement audits require ACID transactions across Case IDs, supplier line items, module reruns, and human approval history — relational joins and strict foreign keys prevent orphan audit records.',
+            tradeoff: 'Requires structured schema migrations; mitigated via JSONB columns for semi-structured extraction payloads.'
+          },
+          {
+            id: 'ADR-02',
+            title: 'Why separate Azure AI Search retrieval from transactional PostgreSQL?',
+            status: 'Resume-Backed',
+            rationale: 'Dedicated hybrid semantic + lexical indexing handles large RFP corpora and chunk-level scoring without degrading transactional case queries or locking OLTP tables.',
+            tradeoff: 'Introduces eventual consistency during ingestion; mitigated by case readiness states via Event Grid.'
+          },
+          {
+            id: 'ADR-03',
+            title: 'Why propose a LangGraph Supervisor + Service Bus over synchronous worker calls?',
+            status: 'Proposed',
+            rationale: 'Multi-module analysis (LAH, RSC, CBD, Offers) takes variable time and needs partial reruns and HITL pauses — stateful graphs + Service Bus prevent HTTP timeouts and enable module-level retries.',
+            tradeoff: 'Adds queue and checkpoint operational complexity compared to direct REST chaining.'
+          }
+        ]
       }
     }
   },
@@ -268,6 +298,43 @@ const ARCHITECTURES = {
           ['pgvector + S3 + DynamoDB', 'Repair-history RAG, data lake & idempotency', 'Target Design'],
           ['Cognito + ALB/WAF + CloudWatch/Langfuse', 'RBAC, edge security & full observability', 'Target Design']
         ]
+      },
+      adr: {
+        label: '06. Architecture Decisions (ADRs)',
+        decisions: [
+          'Separates deterministic numerical ML scoring from LLM reasoning and human-in-the-loop dispatch.',
+          'Documents streaming vs synchronous APIs, supervisor vs independent agents, and ECS vs EKS boundaries.'
+        ],
+        adrs: [
+          {
+            id: 'ADR-01',
+            title: 'Why a LangGraph Supervisor instead of independent uncoordinated agents?',
+            status: 'Target Design',
+            rationale: 'Seven specialist roles (Health, Risk, Root Cause, Maintenance, Workshop, Alert, Copilot) share vehicle context and must pause cleanly at a single Human Approval Gate before dispatching WhatsApp alerts or booking workshops.',
+            tradeoff: 'Centralizes orchestration through supervisor state transitions rather than decentralized pub/sub choreography.'
+          },
+          {
+            id: 'ADR-02',
+            title: 'Why streaming (IoT Core + MSK/Flink) instead of synchronous REST APIs?',
+            status: 'Target Design',
+            rationale: 'Continuous OEM telemetry generates bursty DTC events that need stateful deduplication and sliding-window feature aggregation before hitting SageMaker — synchronous APIs would drop or overload under fleet spikes.',
+            tradeoff: 'Higher operational footprint than stateless REST endpoints; justified by real-time uptime SLAs.'
+          },
+          {
+            id: 'ADR-03',
+            title: 'Why Amazon ECS for core hosting vs Amazon EKS for the target agent plane?',
+            status: 'Resume-Backed',
+            rationale: 'ECS delivers minimal operational overhead for FastAPI + SageMaker client services, while EKS becomes advantageous when running multi-service LangGraph agent workloads, Flink/Kafka consumers, and fine-grained autoscaling.',
+            tradeoff: 'Maintains clean container boundaries so workloads can migrate incrementally from ECS to EKS.'
+          },
+          {
+            id: 'ADR-04',
+            title: 'Why RDS PostgreSQL + pgvector for cases/RAG alongside DynamoDB for idempotency?',
+            status: 'Target Design',
+            rationale: 'RDS PostgreSQL provides relational integrity for maintenance work orders and repair-history pgvector similarity search, while DynamoDB handles ultra-low-latency deduplication of repeated telemetry alerts and WhatsApp webhooks.',
+            tradeoff: 'Two persistence engines require clear ownership boundaries between hot event state and durable case records.'
+          }
+        ]
       }
     }
   },
@@ -371,6 +438,36 @@ const ARCHITECTURES = {
           ['Amazon EKS + ECR + ALB/WAF', 'Proposed AWS Kubernetes runtime & edge security', 'Proposed'],
           ['Amazon MSK + S3 + RDS + Secrets Manager', 'Proposed AWS managed messaging, storage & secrets', 'Proposed']
         ]
+      },
+      adr: {
+        label: '06. Architecture Decisions (ADRs)',
+        decisions: [
+          'Focuses on decoupling model providers, asynchronous ingestion, and end-to-end agent observability.',
+          'Separates resume-backed platform capabilities from proposed AWS managed backing services.'
+        ],
+        adrs: [
+          {
+            id: 'ADR-01',
+            title: 'Why an explicit LLM Gateway instead of direct SDK calls inside agents?',
+            status: 'Resume-Backed',
+            rationale: 'Centralizes model routing, automatic fallback across providers, rate limiting, PII redaction hooks, and per-team token budget enforcement without touching agent business logic.',
+            tradeoff: 'Adds one lightweight network hop; negligible compared to LLM inference latency.'
+          },
+          {
+            id: 'ADR-02',
+            title: 'Why Kafka + Argo Workflows instead of synchronous document ingestion APIs?',
+            status: 'Resume-Backed',
+            rationale: 'Large enterprise document batches take minutes to parse, chunk, and embed — event-driven Kafka queues + Argo DAGs guarantee backpressure control, retries, and reproducible re-indexing.',
+            tradeoff: 'Users receive async indexing status instead of immediate blocking responses.'
+          },
+          {
+            id: 'ADR-03',
+            title: 'Why separate Vector DB retrieval from RDS session/application storage?',
+            status: 'Resume-Backed',
+            rationale: 'Keeps high-dimensional ANN search scaling independent from transactional conversation state, user RBAC, and audit logs.',
+            tradeoff: 'Metadata filtering must stay synchronized between S3/RDS permissions and vector payloads.'
+          }
+        ]
       }
     }
   },
@@ -472,6 +569,36 @@ const ARCHITECTURES = {
           ['Unleash', 'Feature flags & safe prompt/model rollout', 'Resume-Backed'],
           ['Kubernetes HPA', 'Horizontal pod autoscaling for agent workers', 'Proposed']
         ]
+      },
+      adr: {
+        label: '06. Architecture Decisions (ADRs)',
+        decisions: [
+          'Justifies enterprise Kubernetes deployment, self-correcting reflection loops, and progressive feature delivery.',
+          'All telemetry and validation contracts are built into the specification pipeline.'
+        ],
+        adrs: [
+          {
+            id: 'ADR-01',
+            title: 'Why Planner–Executor–Reflection + Pydantic instead of single-shot LLM generation?',
+            status: 'Resume-Backed',
+            rationale: 'Engineering specifications (Lastenheft) require strict section completeness, measurable requirements, and schema conformity. Reflection catches omissions and forces targeted regeneration before user delivery.',
+            tradeoff: 'Increases per-document token usage and latency; bounded by max reflection iterations.'
+          },
+          {
+            id: 'ADR-02',
+            title: 'Why Red Hat OpenShift isolated namespaces instead of a single shared deployment?',
+            status: 'Confirmed',
+            rationale: 'Separating Application, AI Processing, and Monitoring namespaces enforces least-privilege RBAC, independent resource quotas, and clean blast-radius isolation under enterprise governance.',
+            tradeoff: 'Requires cross-namespace service routing and network policy configuration.'
+          },
+          {
+            id: 'ADR-03',
+            title: 'Why Unleash feature flags in an AI specification service?',
+            status: 'Resume-Backed',
+            rationale: 'Enables progressive rollouts, A/B testing of prompt templates or reflection strictness, and instant rollback without redeploying containers.',
+            tradeoff: 'Requires flag lifecycle hygiene to retire stale experimental toggles.'
+          }
+        ]
       }
     }
   },
@@ -568,6 +695,36 @@ const ARCHITECTURES = {
           ['Azure OpenAI / Multimodal Endpoint', 'Multimodal LLM reasoning', 'Target Design'],
           ['Azure Blob Storage + Key Vault + Monitor', 'Document persistence, secrets & telemetry', 'Proposed']
         ]
+      },
+      adr: {
+        label: '06. Architecture Decisions (ADRs)',
+        decisions: [
+          'Explains multimodal input routing, dual PDF/OCR extraction, and local vs managed vector indexing tradeoffs.',
+          'Keeps Azure hosting and security hardening clearly marked.'
+        ],
+        adrs: [
+          {
+            id: 'ADR-01',
+            title: 'Why an Input Classification Agent + dynamic tool selection over a fixed pipeline?',
+            status: 'Resume-Backed',
+            rationale: 'Users mix native PDFs, scanned images, and pure text questions. Classifying intent first avoids running expensive EasyOCR/PyTorch passes when native PDF text or cached FAISS chunks suffice.',
+            tradeoff: 'Misclassification adds a fallback retry; mitigated by deterministic MIME-type + heuristic pre-checks.'
+          },
+          {
+            id: 'ADR-02',
+            title: 'Why pair PyMuPDF with EasyOCR instead of relying on a single parser?',
+            status: 'Resume-Backed',
+            rationale: 'PyMuPDF extracts crisp digital PDF text and layout metadata in milliseconds, while EasyOCR captures embedded diagrams, tables, and scanned images that text-only parsers miss.',
+            tradeoff: 'Requires a unified normalization step to deduplicate overlapping page text and OCR regions.'
+          },
+          {
+            id: 'ADR-03',
+            title: 'Why FAISS + Transformers embeddings alongside proposed Azure Blob/Monitor?',
+            status: 'Resume-Backed',
+            rationale: 'FAISS delivers sub-millisecond similarity lookup with zero external vector-DB licensing overhead for focused document sets, while Blob Storage + Azure Monitor harden durability and observability.',
+            tradeoff: 'Sharding/multi-replica sync requires external index snapshots if scaling horizontally.'
+          }
+        ]
       }
     }
   }
@@ -575,6 +732,8 @@ const ARCHITECTURES = {
 
 let activeProject = 'sherlook';
 let activeView = 'hld';
+let inlineZoom = 1;
+let modalZoom = 1;
 
 function statusBadgeClass(status) {
   const s = status.toLowerCase();
@@ -583,13 +742,57 @@ function statusBadgeClass(status) {
   return 'status-target';
 }
 
+function applyInlineZoom() {
+  const canvas = document.getElementById('inline-diagram-canvas');
+  const label = document.getElementById('inline-zoom-label');
+  if (canvas) {
+    canvas.style.width = `${Math.round(inlineZoom * 100)}%`;
+  }
+  if (label) {
+    label.textContent = `${Math.round(inlineZoom * 100)}%`;
+  }
+}
+
+function openDiagramModal(title, svgMarkup) {
+  const modal = document.getElementById('diagram-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalBody = document.getElementById('modal-diagram-body');
+  if (!modal || !modalTitle || !modalBody) return;
+
+  modalZoom = 1;
+  modalTitle.textContent = title;
+  modalBody.innerHTML = `<div id="modal-diagram-canvas" class="modal-diagram-canvas">${svgMarkup}</div>`;
+  const zoomLabel = document.getElementById('modal-zoom-label');
+  if (zoomLabel) zoomLabel.textContent = '100%';
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDiagramModal() {
+  const modal = document.getElementById('diagram-modal');
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  document.body.style.overflow = '';
+}
+
+function applyModalZoom() {
+  const canvas = document.getElementById('modal-diagram-canvas');
+  const label = document.getElementById('modal-zoom-label');
+  if (canvas) {
+    canvas.style.width = `${Math.round(modalZoom * 100)}%`;
+  }
+  if (label) {
+    label.textContent = `${Math.round(modalZoom * 100)}%`;
+  }
+}
+
 function renderArchitecture() {
   const project = ARCHITECTURES[activeProject];
   const panel = document.getElementById('arch-panel');
   if (!project || !panel) return;
 
   const view = project.views[activeView] || project.views.hld;
-  const viewKeys = ['hld', 'component', 'pipeline', 'workflow', 'deployment'];
+  const viewKeys = ['hld', 'component', 'pipeline', 'workflow', 'deployment', 'adr'];
 
   const subTabsHtml = viewKeys
     .map((key) => {
@@ -622,8 +825,43 @@ function renderArchitecture() {
         </table>
       </div>
     `;
+  } else if (view.adrs) {
+    visualHtml = `
+      <div class="adr-list">
+        ${view.adrs
+          .map(
+            (adr) => `
+            <article class="adr-card">
+              <div class="adr-card-head">
+                <span class="adr-id">${adr.id}</span>
+                <span class="status-tag ${statusBadgeClass(adr.status)}">${adr.status}</span>
+              </div>
+              <h5>${adr.title}</h5>
+              <p><strong>Rationale:</strong> ${adr.rationale}</p>
+              <p class="adr-tradeoff"><strong>Tradeoff:</strong> ${adr.tradeoff}</p>
+            </article>`
+          )
+          .join('')}
+      </div>
+    `;
   } else {
-    visualHtml = `<div class="arch-diagram-box">${view.svg}</div>`;
+    visualHtml = `
+      <div class="diagram-shell">
+        <div class="diagram-toolbar">
+          <span class="diagram-hint">Preview · Zoom or expand fullscreen</span>
+          <div class="diagram-controls">
+            <button id="zoom-out" class="ctrl-btn" type="button" aria-label="Zoom out">−</button>
+            <span id="inline-zoom-label" class="zoom-readout">100%</span>
+            <button id="zoom-in" class="ctrl-btn" type="button" aria-label="Zoom in">+</button>
+            <button id="zoom-reset" class="ctrl-btn" type="button">Reset</button>
+            <button id="expand-diagram" class="ctrl-btn ctrl-expand" type="button">Expand ⛶</button>
+          </div>
+        </div>
+        <div class="arch-diagram-box">
+          <div id="inline-diagram-canvas" class="inline-diagram-canvas">${view.svg}</div>
+        </div>
+      </div>
+    `;
   }
 
   panel.innerHTML = `
@@ -655,27 +893,92 @@ function renderArchitecture() {
     </div>
   `;
 
+  inlineZoom = 1;
+  applyInlineZoom();
+
   panel.querySelectorAll('.sub-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeView = btn.dataset.view;
       renderArchitecture();
     });
   });
+
+  document.getElementById('zoom-in')?.addEventListener('click', () => {
+    inlineZoom = Math.min(2, +(inlineZoom + 0.2).toFixed(2));
+    applyInlineZoom();
+  });
+
+  document.getElementById('zoom-out')?.addEventListener('click', () => {
+    inlineZoom = Math.max(0.6, +(inlineZoom - 0.2).toFixed(2));
+    applyInlineZoom();
+  });
+
+  document.getElementById('zoom-reset')?.addEventListener('click', () => {
+    inlineZoom = 1;
+    applyInlineZoom();
+  });
+
+  document.getElementById('expand-diagram')?.addEventListener('click', () => {
+    if (view.svg) {
+      openDiagramModal(`${project.title} — ${view.label}`, view.svg);
+    }
+  });
+}
+
+function selectProjectArchitecture(projectKey, viewKey = 'hld', scrollToExplorer = true) {
+  if (!ARCHITECTURES[projectKey]) return;
+  activeProject = projectKey;
+  activeView = viewKey;
+
+  document.querySelectorAll('.arch-tab').forEach((t) => {
+    const isMatch = t.dataset.arch === projectKey;
+    t.classList.toggle('active', isMatch);
+    t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+  });
+
+  renderArchitecture();
+
+  if (scrollToExplorer) {
+    document.getElementById('architecture')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 
 // Primary project tabs
 document.querySelectorAll('.arch-tab').forEach((tab) => {
   tab.addEventListener('click', () => {
-    document.querySelectorAll('.arch-tab').forEach((t) => {
-      t.classList.remove('active');
-      t.setAttribute('aria-selected', 'false');
-    });
-    tab.classList.add('active');
-    tab.setAttribute('aria-selected', 'true');
-    activeProject = tab.dataset.arch;
-    activeView = 'hld';
-    renderArchitecture();
+    selectProjectArchitecture(tab.dataset.arch, 'hld', false);
   });
+});
+
+// Card "View Full Architecture" & ADR quick-jump triggers
+document.querySelectorAll('[data-open-arch]').forEach((trigger) => {
+  trigger.addEventListener('click', (e) => {
+    e.preventDefault();
+    const projectKey = trigger.dataset.openArch;
+    const viewKey = trigger.dataset.openView || 'hld';
+    selectProjectArchitecture(projectKey, viewKey, true);
+  });
+});
+
+// Modal controls
+document.getElementById('modal-close')?.addEventListener('click', closeDiagramModal);
+document.getElementById('diagram-modal')?.addEventListener('click', (e) => {
+  if (e.target.id === 'diagram-modal') closeDiagramModal();
+});
+document.getElementById('modal-zoom-in')?.addEventListener('click', () => {
+  modalZoom = Math.min(2.4, +(modalZoom + 0.25).toFixed(2));
+  applyModalZoom();
+});
+document.getElementById('modal-zoom-out')?.addEventListener('click', () => {
+  modalZoom = Math.max(0.6, +(modalZoom - 0.25).toFixed(2));
+  applyModalZoom();
+});
+document.getElementById('modal-zoom-reset')?.addEventListener('click', () => {
+  modalZoom = 1;
+  applyModalZoom();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeDiagramModal();
 });
 
 // Project filter buttons
@@ -690,6 +993,21 @@ document.querySelectorAll('.filter-btn').forEach((btn) => {
       const show = filter === 'all' || tags.includes(filter);
       card.classList.toggle('hidden', !show);
     });
+  });
+});
+
+// Mobile navigation drawer
+const navToggle = document.getElementById('nav-toggle');
+const mobileNav = document.getElementById('mobile-nav');
+navToggle?.addEventListener('click', () => {
+  if (!mobileNav) return;
+  const open = mobileNav.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+mobileNav?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => {
+    mobileNav.classList.remove('open');
+    navToggle?.setAttribute('aria-expanded', 'false');
   });
 });
 

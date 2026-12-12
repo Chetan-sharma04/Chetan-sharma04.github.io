@@ -4,24 +4,69 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chetan Prakash Sharma — Principal AI Architect &amp; Consultant | Sr. Agentic AI Engineer</title>
-  <meta name="description" content="Enterprise AI Architecture Portfolio of Chetan Prakash Sharma — Principal AI Architect & Consultant and Sr. Agentic AI Engineer across Azure, AWS, and Red Hat OpenShift." />
+  <meta name="description" content="Enterprise AI Architecture Portfolio of Chetan Prakash Sharma — Principal AI Architect & Consultant and Sr. Agentic AI Engineer specializing in LangGraph multi-agent systems, Enterprise RAG, Azure, AWS, and Red Hat OpenShift." />
+  <link rel="canonical" href="https://chetan-sharma04.github.io/" />
   <meta property="og:title" content="Chetan Prakash Sharma — Principal AI Architect &amp; Consultant | Sr. Agentic AI Engineer" />
-  <meta property="og:description" content="Five flagship enterprise AI architectures across Azure, AWS, and Red Hat OpenShift: Sherlook AI 2.0, FleetPulse Nexus, BeetleBot, Lastenheft Assistant, and AVA Chatbot." />
+  <meta property="og:description" content="Five flagship enterprise AI architectures across Azure, AWS, and Red Hat OpenShift: Sherlook AI 2.0, FleetPulse Nexus, BeetleBot, Lastenheft Assistant, and AVA Chatbot — with Architecture Decision Records." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chetan-sharma04.github.io/" />
+  <meta property="og:image" content="https://chetan-sharma04.github.io/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Chetan Prakash Sharma — Principal AI Architect & Consultant Enterprise AI Portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chetan Prakash Sharma — Principal AI Architect &amp; Consultant" />
+  <meta name="twitter:description" content="Enterprise AI Architecture Portfolio across Azure, AWS, and Red Hat OpenShift." />
+  <meta name="twitter:image" content="https://chetan-sharma04.github.io/assets/og-preview.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Chetan Prakash Sharma — AI Architecture Portfolio",
+        "url": "https://chetan-sharma04.github.io/"
+      },
+      {
+        "@type": "Person",
+        "name": "Chetan Prakash Sharma",
+        "jobTitle": "Principal AI Architect & Consultant | Sr. Agentic AI Engineer",
+        "url": "https://chetan-sharma04.github.io/",
+        "email": "mailto:sharma.chetu04@gmail.com",
+        "telephone": "+91-8769661976",
+        "sameAs": [
+          "https://github.com/Chetan-sharma04",
+          "https://github.com/Chetan-sharma04/Chetan-sharma04"
+        ],
+        "knowsAbout": [
+          "Agentic AI",
+          "LangGraph",
+          "Enterprise RAG",
+          "Microsoft Azure",
+          "Amazon Web Services",
+          "Red Hat OpenShift",
+          "Model Context Protocol",
+          "LLMOps"
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/127598906?v=4" alt="Chetan Prakash Sharma" width="40" height="40" />
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/127598906?v=4" alt="Chetan Prakash Sharma portrait" width="40" height="40" />
         <span class="brand-text">Chetan Sharma<span class="brand-role"> · Principal AI Architect &amp; Consultant</span></span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#architecture">Blueprints</a>
+        <a href="#adrs">ADRs</a>
         <a href="#comparison">Matrix</a>
         <a href="#projects">Systems</a>
         <a href="#patterns">Patterns</a>
@@ -31,9 +76,18 @@
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">
           <span class="theme-icon">☀</span>
         </button>
-        <a class="btn btn-sm btn-primary" href="tel:+918769661976">+91-8769661976</a>
+        <a class="btn btn-sm btn-primary nav-call" href="tel:+918769661976">+91-8769661976</a>
+        <button id="nav-toggle" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
       </div>
     </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#architecture">Architecture Blueprints</a>
+      <a href="#adrs">Architecture Decision Records (ADRs)</a>
+      <a href="#comparison">Comparison Matrix</a>
+      <a href="#projects">Flagship Systems</a>
+      <a href="#patterns">Enterprise Patterns</a>
+      <a href="#contact">Contact (+91-8769661976)</a>
+    </nav>
   </header>
 
   <main id="top">
@@ -64,8 +118,8 @@
           </p>
 
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#architecture">Explore 5x5 Blueprints</a>
-            <a class="btn btn-secondary" href="#comparison">Compare Architectures</a>
+            <a class="btn btn-primary" href="#architecture">View Architecture</a>
+            <a class="btn btn-secondary" href="#comparison">Compare Matrix</a>
             <a class="btn btn-outline-accent" href="tel:+918769661976">Call +91-8769661976</a>
             <a class="btn btn-ghost" href="mailto:sharma.chetu04@gmail.com">sharma.chetu04@gmail.com</a>
           </div>
@@ -73,7 +127,7 @@
           <div class="hero-metrics">
             <div class="metric-card">
               <span class="metric-label">Portfolio Scope</span>
-              <span class="metric-value">5 Systems · 25 Views</span>
+              <span class="metric-value">5 Systems · 30 Views &amp; ADRs</span>
             </div>
             <div class="metric-card">
               <span class="metric-label">Cloud Environments</span>
@@ -159,9 +213,9 @@
       <div class="container">
         <div class="section-head head-with-legend">
           <div>
-            <span class="section-kicker">FIVE DELIVERABLES PER SYSTEM</span>
+            <span class="section-kicker">SIX DELIVERABLES PER SYSTEM</span>
             <h2>Interactive Architecture Blueprint Explorer</h2>
-            <p>Select any of the 5 flagship systems and switch across High-Level, Component/Agent, Data/AI Pipeline, Workflow, and Deployment Inventory views.</p>
+            <p>Select any of the 5 flagship systems and inspect High-Level, Component/Agent, Data/AI Pipeline, Workflow, Deployment Inventory, and Architecture Decision Records (ADRs) — with diagram zoom and fullscreen expand.</p>
           </div>
           <div class="status-legend" aria-label="Architecture status legend">
             <span class="legend-item"><span class="status-tag status-backed">Resume-Backed</span> Confirmed / Implemented</span>
@@ -179,6 +233,41 @@
         </div>
 
         <div id="arch-panel" class="arch-panel-full"></div>
+
+        <!-- Featured ADR Quick-Access Bar -->
+        <div id="adrs" class="adr-spotlight">
+          <div class="adr-spotlight-head">
+            <span class="section-kicker">ARCHITECTURE DECISION RECORDS (ADRs)</span>
+            <h3>Key System Tradeoffs Across Flagship Platforms</h3>
+          </div>
+          <div class="adr-spotlight-grid">
+            <a href="#architecture" class="adr-mini" data-open-arch="sherlook" data-open-view="adr">
+              <span class="adr-mini-sys">01 · Sherlook AI 2.0</span>
+              <strong>Why PostgreSQL over NoSQL + separate AI Search?</strong>
+              <span>Inspect 3 ADRs →</span>
+            </a>
+            <a href="#architecture" class="adr-mini" data-open-arch="fleetpulse" data-open-view="adr">
+              <span class="adr-mini-sys">02 · FleetPulse Nexus</span>
+              <strong>Why Supervisor + MSK/Flink + ECS vs EKS?</strong>
+              <span>Inspect 4 ADRs →</span>
+            </a>
+            <a href="#architecture" class="adr-mini" data-open-arch="beetlebot" data-open-view="adr">
+              <span class="adr-mini-sys">03 · BeetleBot</span>
+              <strong>Why LLM Gateway + Kafka/Argo vs sync APIs?</strong>
+              <span>Inspect 3 ADRs →</span>
+            </a>
+            <a href="#architecture" class="adr-mini" data-open-arch="lastenheft" data-open-view="adr">
+              <span class="adr-mini-sys">04 · Lastenheft</span>
+              <strong>Why Planner-Executor-Reflection on OpenShift?</strong>
+              <span>Inspect 3 ADRs →</span>
+            </a>
+            <a href="#architecture" class="adr-mini" data-open-arch="ava" data-open-view="adr">
+              <span class="adr-mini-sys">05 · AVA Chatbot</span>
+              <strong>Why PyMuPDF + EasyOCR + FAISS routing?</strong>
+              <span>Inspect 3 ADRs →</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -191,6 +280,7 @@
           <p>Side-by-side comparison across cloud platforms, orchestration patterns, AI models, data layers, and business objectives.</p>
         </div>
 
+        <div class="scroll-hint" aria-hidden="true">← Scroll horizontally on mobile to compare all 5 systems →</div>
         <div class="matrix-wrap">
           <table class="matrix-table">
             <thead>
@@ -304,8 +394,14 @@
               <li>Modular LAH, Bundling/RSC, CBD &amp; Offer Comparison analysis</li>
               <li>Proposed Service Bus, Redis &amp; LangGraph supervisor evolution</li>
             </ul>
-            <div class="tag-row">
-              <span>Azure OpenAI</span><span>AI Search</span><span>Document Intel</span><span>PostgreSQL</span><span>FastAPI</span>
+            <div class="card-footer">
+              <div class="tag-row">
+                <span>Azure OpenAI</span><span>AI Search</span><span>Document Intel</span><span>PostgreSQL</span><span>FastAPI</span>
+              </div>
+              <div class="card-links">
+                <a class="repo-link" href="#architecture" data-open-arch="sherlook" data-open-view="hld">View Full Architecture →</a>
+                <a class="adr-link" href="#architecture" data-open-arch="sherlook" data-open-view="adr">ADRs</a>
+              </div>
             </div>
           </article>
 
@@ -321,8 +417,14 @@
               <li>Alert Agent + Action Executor send two-way WhatsApp driver notifications</li>
               <li>Target MSK, Managed Flink, EKS, Bedrock &amp; pgvector RAG</li>
             </ul>
-            <div class="tag-row">
-              <span>AWS IoT Core</span><span>SageMaker</span><span>ECS / EKS</span><span>LangGraph</span><span>WhatsApp</span>
+            <div class="card-footer">
+              <div class="tag-row">
+                <span>AWS IoT Core</span><span>SageMaker</span><span>ECS / EKS</span><span>LangGraph</span><span>WhatsApp</span>
+              </div>
+              <div class="card-links">
+                <a class="repo-link" href="#architecture" data-open-arch="fleetpulse" data-open-view="hld">View Full Architecture →</a>
+                <a class="adr-link" href="#architecture" data-open-arch="fleetpulse" data-open-view="adr">ADRs</a>
+              </div>
             </div>
           </article>
 
@@ -338,8 +440,14 @@
               <li>MCP-inspired tool execution across enterprise REST &amp; search APIs</li>
               <li>Proposed Amazon EKS, MSK, S3, RDS &amp; WAF deployment topology</li>
             </ul>
-            <div class="tag-row">
-              <span>LangGraph</span><span>LLM Gateway</span><span>Kafka</span><span>Argo</span><span>Langfuse</span>
+            <div class="card-footer">
+              <div class="tag-row">
+                <span>LangGraph</span><span>LLM Gateway</span><span>Kafka</span><span>Argo</span><span>Langfuse</span>
+              </div>
+              <div class="card-links">
+                <a class="repo-link" href="#architecture" data-open-arch="beetlebot" data-open-view="hld">View Full Architecture →</a>
+                <a class="adr-link" href="#architecture" data-open-arch="beetlebot" data-open-view="adr">ADRs</a>
+              </div>
             </div>
           </article>
 
@@ -355,8 +463,14 @@
               <li>Reflection agent loops until structured Pydantic quality passes</li>
               <li>OpenTelemetry, Prometheus, Grafana &amp; proposed Kubernetes HPA</li>
             </ul>
-            <div class="tag-row">
-              <span>OpenShift</span><span>FastAPI</span><span>LangChain</span><span>GPT-4o</span><span>Pydantic</span><span>Unleash</span>
+            <div class="card-footer">
+              <div class="tag-row">
+                <span>OpenShift</span><span>FastAPI</span><span>LangChain</span><span>GPT-4o</span><span>Pydantic</span><span>Unleash</span>
+              </div>
+              <div class="card-links">
+                <a class="repo-link" href="#architecture" data-open-arch="lastenheft" data-open-view="hld">View Full Architecture →</a>
+                <a class="adr-link" href="#architecture" data-open-arch="lastenheft" data-open-view="adr">ADRs</a>
+              </div>
             </div>
           </article>
 
@@ -372,8 +486,14 @@
               <li>Transformers + PyTorch embeddings with grounding validation</li>
               <li>Proposed Blob Storage, Key Vault &amp; Azure Monitor hardening</li>
             </ul>
-            <div class="tag-row">
-              <span>Azure</span><span>EasyOCR</span><span>PyMuPDF</span><span>FAISS</span><span>PyTorch</span><span>LangChain</span>
+            <div class="card-footer">
+              <div class="tag-row">
+                <span>Azure</span><span>EasyOCR</span><span>PyMuPDF</span><span>FAISS</span><span>PyTorch</span><span>LangChain</span>
+              </div>
+              <div class="card-links">
+                <a class="repo-link" href="#architecture" data-open-arch="ava" data-open-view="hld">View Full Architecture →</a>
+                <a class="adr-link" href="#architecture" data-open-arch="ava" data-open-view="adr">ADRs</a>
+              </div>
             </div>
           </article>
 
@@ -531,6 +651,23 @@
     </div>
   </footer>
 
-  <script src="script.js?v=5"></script>
+  <!-- Fullscreen Diagram Modal -->
+  <div id="diagram-modal" class="diagram-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Architecture Diagram</h3>
+        <div class="diagram-controls">
+          <button id="modal-zoom-out" class="ctrl-btn" type="button" aria-label="Zoom out modal diagram">−</button>
+          <span id="modal-zoom-label" class="zoom-readout">100%</span>
+          <button id="modal-zoom-in" class="ctrl-btn" type="button" aria-label="Zoom in modal diagram">+</button>
+          <button id="modal-zoom-reset" class="ctrl-btn" type="button">Reset</button>
+          <button id="modal-close" class="ctrl-btn ctrl-close" type="button" aria-label="Close fullscreen diagram">✕ Close</button>
+        </div>
+      </div>
+      <div id="modal-diagram-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js?v=6"></script>
 </body>
 </html>

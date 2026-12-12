@@ -138,6 +138,34 @@ a {
   border-color: var(--cyan);
 }
 
+.mobile-only {
+  display: none;
+}
+
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1.25rem 1rem;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-nav a {
+  padding: 0.5rem 0.25rem;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-nav a:last-child {
+  border-bottom: none;
+}
+
+.mobile-nav.open {
+  display: flex;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -706,12 +734,203 @@ a {
   align-items: start;
 }
 
+.diagram-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.diagram-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.diagram-hint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.diagram-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ctrl-btn {
+  padding: 0.32rem 0.65rem;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-alt);
+  color: var(--text-soft);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ctrl-btn:hover {
+  border-color: var(--cyan);
+  color: var(--text);
+}
+
+.ctrl-expand {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: var(--cyan);
+}
+
+.ctrl-close {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
+.zoom-readout {
+  min-width: 44px;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
 .arch-diagram-box {
   background: #080d18;
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0.85rem;
-  overflow-x: auto;
+  overflow: auto;
+  max-height: 520px;
+}
+
+.inline-diagram-canvas {
+  min-width: 100%;
+  transition: width 0.15s ease;
+}
+
+/* ADR Cards & Spotlight */
+.adr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.adr-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--indigo);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+
+.adr-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.adr-id {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.adr-card h5 {
+  margin: 0 0 0.45rem;
+  font-size: 0.98rem;
+}
+
+.adr-card p {
+  margin: 0 0 0.35rem;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.adr-tradeoff {
+  margin-bottom: 0 !important;
+  color: var(--text-muted) !important;
+}
+
+.adr-spotlight {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.adr-spotlight-head h3 {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+}
+
+.adr-spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.adr-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.95rem;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.adr-mini:hover {
+  transform: translateY(-2px);
+  border-color: var(--indigo);
+}
+
+.adr-mini-sys {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--cyan);
+}
+
+.adr-mini strong {
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.adr-mini span:last-child {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--indigo);
+  margin-top: auto;
+}
+
+.scroll-hint {
+  display: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.card-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.adr-link {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+.adr-link:hover {
+  text-decoration: underline;
 }
 
 .arch-details h4 {
@@ -739,8 +958,24 @@ a {
   background: var(--bg);
 }
 
-.inventory-table,
 .matrix-table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  text-align: left;
+}
+
+.matrix-table th:first-child,
+.matrix-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--bg-alt);
+  border-right: 1px solid var(--border-strong);
+}
+
+.inventory-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.86rem;
@@ -1126,6 +1361,62 @@ a {
   color: var(--cyan);
 }
 
+/* Fullscreen Diagram Modal */
+.diagram-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(2, 6, 23, 0.84);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.diagram-modal[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  width: min(1240px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.95rem 1.25rem;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.modal-body {
+  padding: 1.25rem;
+  overflow: auto;
+  background: #080d18;
+}
+
+.modal-diagram-canvas {
+  min-width: 100%;
+  transition: width 0.15s ease;
+}
+
 @media (max-width: 960px) {
   .hero-grid,
   .arch-body-grid,
@@ -1135,12 +1426,25 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .adr-spotlight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .stack-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .nav-links {
+  .nav-links,
+  .nav-call {
     display: none;
+  }
+
+  .mobile-only {
+    display: grid;
+  }
+
+  .scroll-hint {
+    display: block;
   }
 }
 
@@ -1148,6 +1452,7 @@ a {
   .projects-grid,
   .stack-grid,
   .hero-metrics,
+  .adr-spotlight-grid,
   .topology-layers .topo-split {
     grid-template-columns: 1fr;
   }
