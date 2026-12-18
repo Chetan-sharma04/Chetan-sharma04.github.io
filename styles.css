@@ -870,7 +870,7 @@ a {
 
 .adr-spotlight-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.85rem;
 }
 
@@ -1028,6 +1028,11 @@ a {
 .cloud-pill.openshift {
   background: rgba(239, 68, 68, 0.15);
   color: #f87171;
+}
+
+.cloud-pill.local {
+  background: rgba(52, 211, 153, 0.15);
+  color: var(--emerald);
 }
 
 .patterns-grid {

@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chetan Prakash Sharma — Principal AI Architect &amp; Consultant | Sr. Agentic AI Engineer</title>
-  <meta name="description" content="Enterprise AI Architecture Portfolio of Chetan Prakash Sharma — Principal AI Architect & Consultant and Sr. Agentic AI Engineer specializing in LangGraph multi-agent systems, Enterprise RAG, Azure, AWS, and Red Hat OpenShift." />
+  <meta name="description" content="Enterprise AI Architecture Portfolio of Chetan Prakash Sharma — Principal AI Architect & Consultant and Sr. Agentic AI Engineer specializing in LangGraph multi-agent systems, Enterprise RAG, Azure, AWS, Red Hat OpenShift, and local-first AI desktop platforms." />
   <link rel="canonical" href="https://chetan-sharma04.github.io/" />
   <meta property="og:title" content="Chetan Prakash Sharma — Principal AI Architect &amp; Consultant | Sr. Agentic AI Engineer" />
-  <meta property="og:description" content="Five flagship enterprise AI architectures across Azure, AWS, and Red Hat OpenShift: Sherlook AI 2.0, FleetPulse Nexus, BeetleBot, Lastenheft Assistant, and AVA Chatbot — with Architecture Decision Records." />
+  <meta property="og:description" content="Five flagship enterprise AI architectures across Azure, AWS, and Red Hat OpenShift plus open-source AI Voice Interview Coach (macOS + FastAPI + LangGraph) — with Architecture Decision Records." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://chetan-sharma04.github.io/" />
   <meta property="og:image" content="https://chetan-sharma04.github.io/assets/og-preview.png" />
@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <header class="site-header">
@@ -136,7 +136,7 @@
             </div>
             <div class="metric-card">
               <span class="metric-label">Architecture Blueprints</span>
-              <span class="metric-value">5 Systems · 30 Views &amp; ADRs</span>
+              <span class="metric-value">6 Systems · 36 Views &amp; ADRs</span>
             </div>
             <div class="metric-card">
               <span class="metric-label">Cloud &amp; LLMOps</span>
@@ -147,8 +147,8 @@
 
         <aside class="hero-topology" aria-label="Enterprise AI Portfolio Baseline">
           <div class="topology-header">
-            <span class="mono-tag">PORTFOLIO BASELINE // 5 FLAGSHIP SYSTEMS</span>
-            <span class="status-pill">Multi-Cloud</span>
+            <span class="mono-tag">PORTFOLIO BASELINE // FLAGSHIP + OPEN-SOURCE</span>
+            <span class="status-pill">Multi-Cloud + Local AI</span>
           </div>
           <div class="topology-layers">
             <div class="topo-node topo-cyan">
@@ -172,6 +172,10 @@
                 <div class="topo-title">05 · AVA Chatbot</div>
                 <div class="topo-desc">Azure · EasyOCR · PyMuPDF · FAISS · PyTorch</div>
               </div>
+            </div>
+            <div class="topo-node topo-emerald">
+              <div class="topo-title">06 · AI Voice Interview Coach (Open Source · macOS Desktop)</div>
+              <div class="topo-desc">Electron 33 · Resume/JD Planner · OpenAI TTS &amp; STT · LangGraph Grader</div>
             </div>
           </div>
           <div class="topology-contact-strip">
@@ -220,19 +224,20 @@
           <div>
             <span class="section-kicker">SIX DELIVERABLES PER SYSTEM</span>
             <h2>Interactive Architecture Blueprint Explorer</h2>
-            <p>Select any of the 5 flagship systems and inspect High-Level, Component/Agent, Data/AI Pipeline, Workflow, Deployment Inventory, and Architecture Decision Records (ADRs) — with diagram zoom and fullscreen expand.</p>
+            <p>Select any of the 5 flagship enterprise systems or the open-source AI Voice Interview Coach build and inspect High-Level, Component/Agent, Data/AI Pipeline, Workflow, Deployment Inventory, and Architecture Decision Records (ADRs) — with diagram zoom and fullscreen expand.</p>
           </div>
           <div class="status-legend" aria-label="Architecture status legend">
             <span class="legend-item"><span class="status-tag status-backed">Implemented</span> Production-Oriented Architecture &amp; Delivery</span>
           </div>
         </div>
 
-        <div class="arch-tabs" role="tablist" aria-label="Flagship systems">
+        <div class="arch-tabs" role="tablist" aria-label="Flagship and open-source systems">
           <button class="arch-tab active" type="button" role="tab" aria-selected="true" data-arch="sherlook">01 · Sherlook AI 2.0 (Azure)</button>
           <button class="arch-tab" type="button" role="tab" aria-selected="false" data-arch="fleetpulse">02 · FleetPulse Nexus (AWS)</button>
           <button class="arch-tab" type="button" role="tab" aria-selected="false" data-arch="beetlebot">03 · BeetleBot (AWS EKS)</button>
           <button class="arch-tab" type="button" role="tab" aria-selected="false" data-arch="lastenheft">04 · Lastenheft (OpenShift)</button>
           <button class="arch-tab" type="button" role="tab" aria-selected="false" data-arch="ava">05 · AVA Chatbot (Azure)</button>
+          <button class="arch-tab" type="button" role="tab" aria-selected="false" data-arch="copilot">06 · AI Voice Interview Coach</button>
         </div>
 
         <div id="arch-panel" class="arch-panel-full"></div>
@@ -241,7 +246,7 @@
         <div id="adrs" class="adr-spotlight">
           <div class="adr-spotlight-head">
             <span class="section-kicker">ARCHITECTURE DECISION RECORDS (ADRs)</span>
-            <h3>Key System Tradeoffs Across Flagship Platforms</h3>
+            <h3>Key System Tradeoffs Across Platforms</h3>
           </div>
           <div class="adr-spotlight-grid">
             <a href="#architecture" class="adr-mini" data-open-arch="sherlook" data-open-view="adr">
@@ -269,6 +274,11 @@
               <strong>Why PyMuPDF + EasyOCR + FAISS routing?</strong>
               <span>Inspect 3 ADRs →</span>
             </a>
+            <a href="#architecture" class="adr-mini" data-open-arch="copilot" data-open-view="adr">
+              <span class="adr-mini-sys">06 · AI Voice Interview Coach</span>
+              <strong>Why dossier-driven question planning + RAM TTS/STT + FastAPI LangGraph?</strong>
+              <span>Inspect 4 ADRs →</span>
+            </a>
           </div>
         </div>
       </div>
@@ -279,11 +289,11 @@
       <div class="container">
         <div class="section-head">
           <span class="section-kicker">EXECUTIVE COMPARISON</span>
-          <h2>Unified Five-System Architecture Matrix</h2>
-          <p>Side-by-side comparison across cloud platforms, orchestration patterns, AI models, data layers, and business objectives.</p>
+          <h2>Unified Six-System Architecture Matrix</h2>
+          <p>Side-by-side comparison across runtime environments, orchestration patterns, AI models, data layers, and business objectives.</p>
         </div>
 
-        <div class="scroll-hint" aria-hidden="true">← Scroll horizontally on mobile to compare all 5 systems →</div>
+        <div class="scroll-hint" aria-hidden="true">← Scroll horizontally on mobile to compare all 6 systems →</div>
         <div class="matrix-wrap">
           <table class="matrix-table">
             <thead>
@@ -294,6 +304,7 @@
                 <th>03 · BeetleBot</th>
                 <th>04 · Lastenheft Assistant</th>
                 <th>05 · AVA Chatbot</th>
+                <th>06 · AI Voice Interview Coach</th>
               </tr>
             </thead>
             <tbody>
@@ -304,6 +315,7 @@
                 <td><span class="cloud-pill aws">AWS (EKS)</span></td>
                 <td><span class="cloud-pill openshift">Red Hat OpenShift</span></td>
                 <td><span class="cloud-pill azure">Azure</span></td>
+                <td><span class="cloud-pill local">macOS 14.2+ (Local-First)</span></td>
               </tr>
               <tr>
                 <td><strong>Primary Pattern</strong></td>
@@ -312,6 +324,7 @@
                 <td>Agentic RAG</td>
                 <td>Planner–Executor–Reflection</td>
                 <td>Multimodal RAG</td>
+                <td>Voice AI Interviewer + RAG Grader</td>
               </tr>
               <tr>
                 <td><strong>Backend</strong></td>
@@ -320,6 +333,7 @@
                 <td>FastAPI (EKS)</td>
                 <td>FastAPI (OpenShift)</td>
                 <td>FastAPI</td>
+                <td>FastAPI + Typed WS (127.0.0.1:8765)</td>
               </tr>
               <tr>
                 <td><strong>Orchestration</strong></td>
@@ -328,6 +342,7 @@
                 <td>LangGraph + LLM Gateway</td>
                 <td>LangChain Planner–Executor</td>
                 <td>LangChain Dynamic Tools</td>
+                <td>LangGraph StateGraph (Question + Eval)</td>
               </tr>
               <tr>
                 <td><strong>AI / ML Engine</strong></td>
@@ -336,6 +351,7 @@
                 <td>LLM Gateway + Embeddings</td>
                 <td>GPT-4o + Pydantic</td>
                 <td>Multimodal LLM + PyTorch</td>
+                <td>OpenAI Responses API + TTS Voice + STT</td>
               </tr>
               <tr>
                 <td><strong>Data &amp; Retrieval</strong></td>
@@ -344,6 +360,7 @@
                 <td>Vector DB + S3 + RDS</td>
                 <td>Structured Spec Output</td>
                 <td>FAISS + EasyOCR + PyMuPDF</td>
+                <td>SQLite (10 Tables) + ChromaDB + PyMuPDF</td>
               </tr>
               <tr>
                 <td><strong>Processing</strong></td>
@@ -352,6 +369,7 @@
                 <td>Kafka + Argo Workflows</td>
                 <td>OpenShift worker pods</td>
                 <td>Multimodal OCR/PDF pipeline</td>
+                <td>Swift AVAudioEngine + In-Memory RAM STT/TTS</td>
               </tr>
               <tr>
                 <td><strong>Main Objective</strong></td>
@@ -360,6 +378,7 @@
                 <td>Enterprise knowledge AI</td>
                 <td>Engineering spec generation</td>
                 <td>Multimodal doc understanding</td>
+                <td>Full-window AI interview coaching</td>
               </tr>
             </tbody>
           </table>
@@ -377,11 +396,11 @@
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter projects">
-          <button class="filter-btn active" type="button" data-filter="all">All (8)</button>
+          <button class="filter-btn active" type="button" data-filter="all">All (9)</button>
           <button class="filter-btn" type="button" data-filter="azure">Microsoft Azure (2)</button>
           <button class="filter-btn" type="button" data-filter="aws">AWS (2)</button>
           <button class="filter-btn" type="button" data-filter="openshift">OpenShift / K8s (1)</button>
-          <button class="filter-btn" type="button" data-filter="live">Live on GitHub (3)</button>
+          <button class="filter-btn" type="button" data-filter="live">Live on GitHub (4)</button>
         </div>
 
         <div class="projects-grid">
@@ -496,6 +515,30 @@
               <div class="card-links">
                 <a class="repo-link" href="#architecture" data-open-arch="ava" data-open-view="hld">View Full Architecture →</a>
                 <a class="adr-link" href="#architecture" data-open-arch="ava" data-open-view="adr">ADRs</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card live-card featured" data-tags="live">
+            <div class="card-top">
+              <span class="card-num">LIVE REPOSITORY · AI VOICE MOCK INTERVIEWER</span>
+              <span class="badge badge-live">Live on GitHub</span>
+            </div>
+            <h3>AI Voice Interview Coach — Resume &amp; JD Mock Studio</h3>
+            <p>Full-window macOS 14.2+ AI voice mock-interview studio that analyzes your uploaded Resume, Job Description, and Project Docs to prepare tailored interview questions, speaks them aloud in a female OpenAI TTS voice, transcribes your mic reply in RAM, and grades technical &amp; grounding accuracy 0–100%.</p>
+            <ul class="card-points">
+              <li>Dossier-driven LangGraph interview planner maps Resume claims &amp; JD gaps into a sequenced Q&amp;A plan citing source context</li>
+              <li>Female AI interviewer voice (OpenAI TTS coral / nova / shimmer) + Swift AVAudioEngine mic RAM buffer + instant rubric scorecard</li>
+              <li>Full normal macOS window (no overlay/stealth), backend-only keys (127.0.0.1:8765), SQLite + ChromaDB RAG, and zero disk audio files</li>
+            </ul>
+            <div class="card-footer">
+              <div class="tag-row">
+                <span>Electron 33</span><span>OpenAI TTS + STT</span><span>FastAPI</span><span>LangGraph</span><span>Responses API</span><span>ChromaDB</span>
+              </div>
+              <div class="card-links">
+                <a class="repo-link" href="https://github.com/Chetan-sharma04/ai-voice-interview-coach" target="_blank" rel="noopener noreferrer">View Repo →</a>
+                <a class="adr-link" href="#architecture" data-open-arch="copilot" data-open-view="hld">Architecture</a>
+                <a class="adr-link" href="#architecture" data-open-arch="copilot" data-open-view="adr">ADRs</a>
               </div>
             </div>
           </article>
@@ -729,6 +772,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

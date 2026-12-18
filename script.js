@@ -727,6 +727,149 @@ const ARCHITECTURES = {
         ]
       }
     }
+  },
+
+  copilot: {
+    title: '06 · AI Voice Interview Coach — Resume & JD Mock Studio',
+    cloud: 'macOS 14.2+ (Full Desktop Studio) + OpenAI API',
+    pattern: 'Dossier Interview Planner + AI Voice + LangGraph Grader',
+    summary:
+      'Open-source local-first macOS voice mock-interview studio that parses uploaded Resume, Job Description, and Project Docs to prepare a personalized interview plan, speaks questions via female OpenAI TTS, captures answers via Swift AVAudioEngine in RAM, and grades technical & grounding accuracy 0–100%.',
+    tags: ['Electron 33', 'OpenAI TTS / STT', 'Swift Mic', 'FastAPI', 'LangGraph', 'Responses API', 'ChromaDB', 'SQLite'],
+    views: {
+      hld: {
+        label: '01. High-Level Architecture',
+        decisions: [
+          'Full normal macOS desktop window (not an overlay/stealth app): Electron renderer runs sandboxed (contextIsolation=true, nodeIntegration=false); OpenAI keys remain strictly in Python backend (.env / app_settings).',
+          'AI Interview Planner reads across the full uploaded Resume, Job Description, and Project Documents to prepare a personalized interview queue citing exact CV/JD sources.',
+          'Female OpenAI TTS voice (coral / nova / shimmer) speaks each question aloud from RAM while Swift AVAudioEngine captures the candidate spoken response with zero disk audio files.'
+        ],
+        svg: buildFlowSvg({
+          ariaLabel: 'AI Voice Interview Coach High-Level Architecture',
+          layers: [
+            { nodes: [{ title: '01 · Full Desktop Studio (Electron 33 + React 18 + Zustand)', sub: 'Resume/JD Intake · Prepared Deck · Voice Player · Scorecard', tone: 'cyan' }] },
+            { nodes: [{ title: '02 · Native Swift Mic Helper + Electron IPC', sub: 'AVAudioEngine Mic (16 kHz PCM16 RAM) · Explicit TCC Consent', tone: 'indigo' }] },
+            { nodes: [{ title: '03 · FastAPI Control Plane (127.0.0.1:8765)', sub: 'Mock Prep / Next-Q / Evaluate / Speak REST + 13 Typed WS Events', tone: 'emerald' }] },
+            {
+              nodes: [
+                { title: 'LangGraph Orchestrator', sub: 'Dossier Planner + Rubric Evaluator', tone: 'cyan' },
+                { title: 'OpenAI Voice & Reasoning', sub: 'TTS (coral/nova) · STT · Responses API', tone: 'indigo' },
+                { title: 'SQLite + ChromaDB', sub: '10 UUID Tables · Resume/JD/Project RAG', tone: 'amber' }
+              ]
+            }
+          ]
+        })
+      },
+      component: {
+        label: '02. LangGraph Planner & Evaluator',
+        decisions: [
+          'Dossier Planner (_gather_candidate_dossier + prepare_interview_plan) spreads sampling across all uploaded Resume/JD/Project chunks + metadata skills to avoid generic questions.',
+          'Compiled LangGraph StateGraph (retrieve_eval_evidence -> compose_eval_prompt) scores candidate replies 0-100 across 4 pillars (/25 each).',
+          'Follow-up Probe mode uses candidate missed concepts to synthesize & speak the next deeper question automatically.'
+        ],
+        svg: buildFlowSvg({
+          ariaLabel: 'AI Voice Interview Coach LangGraph Planner and Evaluator Architecture',
+          layers: [
+            { nodes: [{ title: 'Dossier Question Planner + OpenAI TTS', sub: 'Reads Resume + JD + Portfolio -> Prepares 6 Qs -> Speaks Q1', tone: 'cyan' }] },
+            { nodes: [{ title: 'Candidate Spoken / Typed Answer Capture', sub: 'Push-to-Talk Mic -> In-Memory WAV -> gpt-4o-mini-transcribe', tone: 'indigo' }] },
+            { nodes: [{ title: 'LangGraph Evaluator StateGraph', sub: 'retrieve_eval_evidence (JD+CV+Projects) -> compose_eval_prompt', tone: 'emerald' }] },
+            {
+              nodes: [
+                { title: 'Responses API Rubric Stream', sub: 'Score 0-100 + Missed Points', tone: 'amber' },
+                { title: 'Ideal Architect Answer + Probe', sub: 'Model Pitch + Adaptive Follow-Up', tone: 'slate' }
+              ]
+            }
+          ]
+        })
+      },
+      pipeline: {
+        label: '03. Dossier RAG & In-Memory Voice Pipeline',
+        decisions: [
+          'All audio buffers live strictly in RAM (8s/channel mic ring buffer + in-memory TTS MP3 + ephemeral BytesIO WAV for STT), keeping raw_audio_files_on_disk at 0.',
+          'KnowledgeService ingests PDF (PyMuPDF), DOCX (python-docx), MD, TXT and inline pasted JDs into ChromaDB + SQLite alongside 6 grounded project profiles.',
+          'Dual-query retrieval matches both the asked question and technologies/projects mentioned in the candidate reply.'
+        ],
+        svg: buildFlowSvg({
+          ariaLabel: 'AI Voice Interview Coach RAG and Voice Pipeline',
+          layers: [
+            { nodes: [{ title: 'Resume + JD + Portfolio Ingestion', sub: 'PyMuPDF · python-docx · Pasted JD -> ChromaDB + SQLite Chunks', tone: 'cyan' }] },
+            { nodes: [{ title: 'Spread Dossier Sampling -> Interview Deck', sub: 'Extracts Candidate Skills & JD Gaps -> 6 Tailored Questions', tone: 'indigo' }] },
+            { nodes: [{ title: 'RAM Voice IO (TTS + Mic -> Ephemeral STT)', sub: 'OpenAI TTS MP3 Blob/AudioContext <-> Swift Mic -> Transcribed Turn', tone: 'emerald' }] },
+            { nodes: [{ title: 'Accuracy Rubric & Coaching Synthesis', sub: 'Tech Accuracy · KB Grounding · Trade-offs · Clarity -> Scorecard', tone: 'amber' }] }
+          ]
+        })
+      },
+      workflow: {
+        label: '04. End-to-End Voice Practice Loop',
+        decisions: [
+          'User uploads Resume PDF + uploads/pastes target JD on Dashboard and clicks Start Session.',
+          'AI extracts skills & JD requirements, prepares a visible Q1..Q6 interview plan showing source basis, and speaks Question 1 aloud immediately.',
+          'Candidate speaks answer via Mic -> AI grades accuracy 0-100% -> Candidate drills with Follow-Up Probe or advances cleanly through the prepared plan.'
+        ],
+        svg: buildFlowSvg({
+          ariaLabel: 'AI Voice Interview Coach Workflow',
+          layers: [
+            { nodes: [{ title: '1. Upload Resume & Paste/Upload JD', sub: 'Dashboard Quick Intake -> POST /mock/prepare', tone: 'cyan' }] },
+            { nodes: [{ title: '2. AI Prepares Question Plan & Speaks Q1', sub: 'Skill/JD Brief + 6 Grounded Questions + Female TTS (coral/nova)', tone: 'indigo' }] },
+            { nodes: [{ title: '3. Candidate Speaks Reply -> Stop & Grade', sub: 'Swift Mic RAM -> STT -> LangGraph Rubric Evaluation Stream', tone: 'emerald' }] },
+            { nodes: [{ title: '4. Follow-Up Probe & Session Analytics', sub: 'Drills Missed Concepts -> Overall Completeness Score · Zero Disk Audio', tone: 'amber' }] }
+          ]
+        })
+      },
+      deployment: {
+        label: '05. Stack & Component Inventory',
+        decisions: [
+          'Built as a full opaque macOS Apple Silicon studio app (not a transparent overlay), zero screen-capture IPC, and clean separation between desktop UI and FastAPI control plane.',
+          'Verified with Ruff, Mypy, Pytest (mocked OpenAI + temp DB), TypeScript checks, Vitest, and macOS electron-builder packaging.'
+        ],
+        inventory: [
+          ['Electron 33 + React 18 + Zustand 5', 'Full opaque dark macOS studio UI (no overlay or screen capture)', 'Implemented'],
+          ['OpenAI TTS (gpt-4o-mini-tts / tts-1)', 'Natural female interviewer voices (coral, nova, shimmer, sage) in RAM', 'Implemented'],
+          ['Swift AVAudioEngine + gpt-4o-mini-transcribe', 'Push-to-Talk microphone capture & STT with zero disk audio files', 'Implemented'],
+          ['FastAPI + Typed WebSockets (127.0.0.1:8765)', 'Prep/Next-Q/Evaluate/Speak routes, 13 WS events & strict local CORS', 'Implemented'],
+          ['LangGraph StateGraph + OpenAI Responses API', 'Dossier question planner & streamed 0-100% accuracy evaluator', 'Implemented'],
+          ['SQLite + Alembic (10 Tables) + ChromaDB', 'Prepared questions, transcripts, scores, uploaded docs & usage ledger', 'Implemented'],
+          ['Pytest + Ruff + Mypy + Vitest + tsc', '23 backend tests (mocked OpenAI), 5 Vitest UI tests & static type checks', 'Implemented']
+        ]
+      },
+      adr: {
+        label: '06. Architecture Decisions (ADRs)',
+        decisions: [
+          'Documents core ethical design, dossier planning, voice pipeline, and security decisions.',
+          'Prioritizes genuine interview preparation over passive assistance.'
+        ],
+        adrs: [
+          {
+            id: 'ADR-01',
+            title: 'Why pre-prepare a dossier-grounded Interview Plan instead of asking 1 generic question at a time?',
+            status: 'Implemented',
+            rationale: 'Sampling evenly across the entire Resume, uploaded/pasted JD, and project docs up front ensures every question probes real candidate claims and JD requirements, while letting the candidate see the interview syllabus and drill follow-ups interactively.',
+            tradeoff: 'Initial session setup takes one structured planner call (~3s) before speaking Question 1.'
+          },
+          {
+            id: 'ADR-02',
+            title: 'Why a full opaque desktop studio instead of a floating transparent overlay?',
+            status: 'Implemented',
+            rationale: 'A dedicated opaque studio communicates unambiguously to recruiters and engineers that this is an interactive mock-interview coaching workspace with zero stealth or call-interception intent.',
+            tradeoff: 'Designed as a primary practice window rather than a side overlay.'
+          },
+          {
+            id: 'ADR-03',
+            title: 'Why bounded RAM buffers + in-memory TTS MP3 & ephemeral BytesIO WAV over disk audio files?',
+            status: 'Implemented',
+            rationale: 'Guarantees zero raw audio retention on disk (raw_audio_files_on_disk=0), enforces CSP media-src data/blob isolation in Chromium, and avoids storing voice recordings locally.',
+            tradeoff: 'Raw speech recordings cannot be replayed after transcripts and rubric evaluations are persisted.'
+          },
+          {
+            id: 'ADR-04',
+            title: 'Why OpenAI Responses API + TTS + LangGraph StateGraph over Assistants API?',
+            status: 'Implemented',
+            rationale: 'Combines deterministic ChromaDB/SQLite retrieval, delta-streamed scoring, and low-latency female speech synthesis with explicit token and cost metering in SQLite.',
+            tradeoff: 'Chunking, rubric extraction, and prompt orchestration are maintained directly in application code.'
+          }
+        ]
+      }
+    }
   }
 };
 
