@@ -425,11 +425,20 @@ a {
 }
 
 .topo-node {
+  display: block;
+  text-decoration: none;
+  color: inherit;
   padding: 0.85rem 0.95rem;
   border-radius: 10px;
   background: var(--bg-alt);
   border: 1px solid var(--border);
   border-left-width: 3px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.topo-node:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
 }
 
 .topo-cyan { border-left-color: var(--cyan); }
