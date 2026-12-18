@@ -870,6 +870,149 @@ const ARCHITECTURES = {
         ]
       }
     }
+  },
+
+  eaap: {
+    title: '07 · Enterprise Agentic AI Platform (EAAP) — 8-Layer Multi-Agent System',
+    cloud: 'Local-First (Python 3.12 · ₹0 Infra) + Pluggable Mock / Ollama / OpenAI',
+    pattern: '8-Layer LangGraph StateGraph + SSE Streaming + HITL Checkpointer',
+    summary:
+      'Open-source, local-first multi-agent orchestration platform combining a Streamlit Command Center, FastAPI SSE gateway, 5 specialist LangGraph agents, allowlisted MCP-ready tools, multi-format local document ingestion, SQLite checkpoint pause/resume, and PDF/DOCX executive report export.',
+    tags: ['LangGraph', 'FastAPI + SSE', 'Streamlit', 'SQLite WAL', 'MCP Schemas', 'OpenAI / Ollama / Mock', 'pypdf / docx'],
+    views: {
+      hld: {
+        label: '01. High-Level Architecture',
+        decisions: [
+          'Strict 8-layer separation: Streamlit (frontend/app.py) acts purely as a thin HTTP/SSE client with zero embedded orchestration logic.',
+          'Provider-independent LLMProviderFactory swaps seamlessly between Mock (offline CI), Ollama (qwen2.5:3b on 16 GB Apple Silicon), and OpenAI without changing graph or agent code.',
+          'Zero-cost Phase 1 baseline runs fully offline on Python 3.12 + SQLite WAL while preserving clean BaseDocumentRetriever and MCP protocol boundaries for Phase 2.'
+        ],
+        svg: buildFlowSvg({
+          ariaLabel: 'EAAP 8-Layer High-Level Architecture',
+          layers: [
+            { nodes: [{ title: 'Layer 1 · Streamlit Command Center (frontend/app.py)', sub: 'Chat Console · Live ECharts Topology · HITL Controls · PDF/DOCX Export', tone: 'cyan' }] },
+            { nodes: [{ title: 'Layer 2 · FastAPI + Uvicorn Gateway (127.0.0.1:8000)', sub: '/health · /agent/run & /stream (SSE) · /approve · /reject · /export · /knowledge', tone: 'indigo' }] },
+            { nodes: [{ title: 'Layer 3 · LangGraph StateGraph Orchestrator', sub: 'Planner -> Researcher -> Analyst -> Approval Gate -> Executor -> Reviewer -> Finalizer', tone: 'emerald' }] },
+            {
+              nodes: [
+                { title: 'Layer 4 · LLM Abstraction', sub: 'Mock · Ollama · OpenAI Factory', tone: 'cyan' },
+                { title: 'Layer 5 & 7 · Tools + Security', sub: '7 Allowlisted Tools · MCP Schemas · Path Guard', tone: 'indigo' },
+                { title: 'Layer 6 & 8 · SQLite WAL + Eval', sub: 'Checkpoints · Audit Trail · Quality Scorer', tone: 'amber' }
+              ]
+            }
+          ]
+        })
+      },
+      component: {
+        label: '02. Multi-Agent Graph & HITL',
+        decisions: [
+          'Shared typed AgentState flows across 5 specialist agents (Planner, Researcher, Analyst, Executor, Reviewer) plus router, approval_gate, error_handler, and finalizer control nodes.',
+          'When require_approval=True and a write-restricted tool (save_report) is proposed, approval_gate pauses via LangGraph interrupt() and persists state in SQLiteCheckpointSaver.',
+          'Reviewer runs deterministic evaluate_workflow_state() scoring completeness, groundedness, and policy compliance, routing back to Planner within retry budget if needed.'
+        ],
+        svg: buildFlowSvg({
+          ariaLabel: 'EAAP Multi-Agent StateGraph and HITL Architecture',
+          layers: [
+            { nodes: [{ title: 'Planner -> Researcher -> Analyst', sub: '4-Step Plan · Read/Compute Tool Calls · Markdown Report + Proposed Action', tone: 'cyan' }] },
+            { nodes: [{ title: 'Approval Gate (LangGraph interrupt + SQLiteCheckpointSaver)', sub: 'Persists Graph Checkpoints & Writes -> Pauses as awaiting_approval', tone: 'amber' }] },
+            {
+              nodes: [
+                { title: 'POST /approve -> Executor', sub: 'Command(resume=True) -> save_report', tone: 'emerald' },
+                { title: 'POST /reject -> Reviewer', sub: 'Skips Write Tool Safely', tone: 'slate' }
+              ]
+            },
+            { nodes: [{ title: 'Reviewer -> Finalizer + Long-Term Memory', sub: 'evaluate_workflow_state() · Audit Log · Distilled SQLite Memory', tone: 'indigo' }] }
+          ]
+        })
+      },
+      pipeline: {
+        label: '03. Local Ingestion, RAG & Tool Pipeline',
+        decisions: [
+          'Multi-format extractor (src/eaap/core/ingestion.py) parses PDF (pypdf), Word (.docx/.doc via python-docx), Markdown, CSV, JSON, YAML, and logs into gitignored data/uploads/.',
+          'LocalDocumentRetriever performs section chunking (## headers / 1,200-char slices) and lexical + 3x filename scoring behind the BaseDocumentRetriever protocol.',
+          'ToolRegistry enforces Pydantic I/O validation, timeouts, AST-only arithmetic (calculator.py — no shell/eval), path confinement, and MCP JSON Schema export (to_mcp_tool()).'
+        ],
+        svg: buildFlowSvg({
+          ariaLabel: 'EAAP Ingestion, Retrieval, and Tool Execution Pipeline',
+          layers: [
+            { nodes: [{ title: 'Git-Safe Document Intake (data/uploads/ + data/knowledge_base/)', sub: 'PDF (pypdf) · DOCX/DOC (python-docx) · MD/TXT/CSV/JSON · Path Confinement', tone: 'cyan' }] },
+            { nodes: [{ title: 'BaseDocumentRetriever Protocol (Phase 1 -> Phase 2 Ready)', sub: 'Section Chunker + Lexical/Filename Scorer (Swappable to pgvector/Embeddings)', tone: 'indigo' }] },
+            { nodes: [{ title: 'Allowlisted ToolRegistry + MCP Schemas (7 Controlled Tools)', sub: 'document_search · knowledge_lookup · calculator · data_analysis · datetime · task_status · save_report', tone: 'emerald' }] },
+            { nodes: [{ title: 'Executive Export & Immutable Audit (src/eaap/core/export.py)', sub: 'Markdown Report -> PDF (FPDF) & Word (.docx) Binary Stream', tone: 'amber' }] }
+          ]
+        })
+      },
+      workflow: {
+        label: '04. End-to-End Streaming & Approval Flow',
+        decisions: [
+          'Streamlit posts to /api/v1/agent/run/stream and receives live stage_started and stage_completed SSE events so the active agent node lights up in real time.',
+          'Approval pauses survive full FastAPI/Uvicorn restarts because graph_checkpoints and executions are persisted atomically in SQLite WAL mode.',
+          'After completion, users inspect completeness/groundedness/policy metrics and download formatted PDF or Word (.docx) executive reports.'
+        ],
+        svg: buildFlowSvg({
+          ariaLabel: 'EAAP End-to-End SSE and HITL Workflow',
+          layers: [
+            { nodes: [{ title: '1. Upload Local Docs (Optional) & Submit Business Prompt', sub: 'POST /knowledge/upload -> POST /agent/run/stream (SSE)', tone: 'cyan' }] },
+            { nodes: [{ title: '2. Live Per-Agent Execution Stream', sub: 'Planner -> Researcher (Tools/RAG) -> Analyst (Benchmarks & Draft Report)', tone: 'indigo' }] },
+            { nodes: [{ title: '3. Human-in-the-Loop Gate & Checkpoint Resume', sub: 'Pause at Approval Gate -> User Approves/Rejects -> /approve/stream -> Executor', tone: 'amber' }] },
+            { nodes: [{ title: '4. Deterministic Quality Eval & Executive Export', sub: 'Reviewer Scoring -> Finalizer SQLite Turn -> GET /agent/{id}/export?format=pdf|docx', tone: 'emerald' }] }
+          ]
+        })
+      },
+      deployment: {
+        label: '05. Stack & Component Inventory',
+        decisions: [
+          'Engineered for ₹0 local-first execution on Python 3.12 + uv lockfile across Apple Silicon (16 GB RAM) and Linux.',
+          'All sensitive user uploads (data/uploads/) and report outputs (data/outputs/) remain gitignored locally while tests pass deterministically offline with MockLLMProvider.'
+        ],
+        inventory: [
+          ['Streamlit Command Center (frontend/app.py)', 'Dark Architect UI, live ECharts topology, multi-file upload, HITL controls & downloads', 'Implemented'],
+          ['FastAPI + Uvicorn Gateway (src/eaap/main.py)', '14 REST & SSE endpoints (/run/stream, /approve/stream, /export, /knowledge/upload)', 'Implemented'],
+          ['LangGraph StateGraph + SQLiteCheckpointSaver', '5 agents, router, retry edge, error handler, interrupt() / Command(resume=...) state', 'Implemented'],
+          ['LLMProviderFactory (Mock / Ollama / OpenAI)', 'Pluggable async interface tested offline (Mock), local (qwen2.5:3b), and cloud GPT', 'Implemented'],
+          ['ToolRegistry + MCP Schemas (7 Allowlisted Tools)', 'Pydantic schemas, timeouts, AST calculator, sandboxed save_report & to_mcp_tool()', 'Implemented'],
+          ['Multi-Format Ingestion + FPDF / python-docx', 'Git-safe local PDF/DOCX/DOC/MD/CSV/JSON parser + PDF & Word report exporter', 'Implemented'],
+          ['SQLite WAL + Evaluation + Pytest / Ruff / Mypy', 'Conversations, executions, audit_events, long_term_memory & 26 verified tests', 'Implemented']
+        ]
+      },
+      adr: {
+        label: '06. Architecture Decisions (ADRs)',
+        decisions: [
+          'Captures the Phase 1 (v0.1) architectural boundaries enabling ₹0 local execution without compromising Phase 2 cloud/pgvector/MCP evolution.',
+          'Enforces strict separation between UI, orchestration, allowlisted tools, and security controls.'
+        ],
+        adrs: [
+          {
+            id: 'ADR-01',
+            title: 'Why SQLite WAL + custom LangGraph SQLiteCheckpointSaver instead of Postgres + Redis in Phase 1?',
+            status: 'Implemented',
+            rationale: 'Embedded SQLite WAL delivers zero-cost durability for conversations, audit logs, long-term memory, and graph interrupt/resume across server restarts with zero external services on a 16 GB Mac.',
+            tradeoff: 'Single-writer local semantics suit single-node deployments; multi-replica scaling moves to PostgreSQL + Redis in Phase 2.'
+          },
+          {
+            id: 'ADR-02',
+            title: 'Why a provider-independent LLMProviderFactory (Mock, Ollama, OpenAI)?',
+            status: 'Implemented',
+            rationale: 'Keeping orchestration decoupled from model vendors allows deterministic offline CI tests (Mock), private 3B Apple Silicon inference (Ollama), and cloud reasoning (OpenAI) via .env config alone.',
+            tradeoff: 'Requires maintaining a uniform async adapter contract across provider capabilities.'
+          },
+          {
+            id: 'ADR-03',
+            title: 'Why BaseDocumentRetriever + MCP JSON schemas ahead of pgvector & live MCP servers?',
+            status: 'Implemented',
+            rationale: 'Phase 1 delivers immediate local multi-format ingestion and lexical/filename scoring at ₹0 while isolating retrieval behind BaseDocumentRetriever and tools behind export_mcp_tools() for drop-in upgrades.',
+            tradeoff: 'Lexical + filename scoring lacks dense semantic similarity until pgvector embeddings are plugged in.'
+          },
+          {
+            id: 'ADR-04',
+            title: 'Why HITL interrupt() gates, AST calculator, and gitignored data/uploads/?',
+            status: 'Implemented',
+            rationale: 'Blocks arbitrary shell/eval execution, confines writes inside data/outputs/, protects personal uploads from git commits, and guarantees sensitive actions never run without human approval.',
+            tradeoff: 'Write-restricted tool workflows intentionally pause for explicit operator approval.'
+          }
+        ]
+      }
+    }
   }
 };
 

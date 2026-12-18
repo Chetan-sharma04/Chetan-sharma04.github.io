@@ -7,7 +7,7 @@
   <meta name="description" content="Enterprise AI Architecture Portfolio of Chetan Prakash Sharma — Principal AI Architect & Consultant and Sr. Agentic AI Engineer specializing in LangGraph multi-agent systems, Enterprise RAG, Azure, AWS, Red Hat OpenShift, and local-first AI desktop platforms." />
   <link rel="canonical" href="https://chetan-sharma04.github.io/" />
   <meta property="og:title" content="Chetan Prakash Sharma — Principal AI Architect &amp; Consultant | Sr. Agentic AI Engineer" />
-  <meta property="og:description" content="Five flagship enterprise AI architectures across Azure, AWS, and Red Hat OpenShift plus open-source AI Voice Interview Coach (macOS + FastAPI + LangGraph) — with Architecture Decision Records." />
+  <meta property="og:description" content="Five flagship enterprise AI architectures across Azure, AWS, and Red Hat OpenShift plus open-source AI Voice Interview Coach and Enterprise Agentic AI Platform (EAAP) — with Architecture Decision Records." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://chetan-sharma04.github.io/" />
   <meta property="og:image" content="https://chetan-sharma04.github.io/assets/og-preview.png" />
@@ -136,7 +136,7 @@
             </div>
             <div class="metric-card">
               <span class="metric-label">Architecture Blueprints</span>
-              <span class="metric-value">6 Systems · 36 Views &amp; ADRs</span>
+              <span class="metric-value">7 Systems · 42 Views &amp; ADRs</span>
             </div>
             <div class="metric-card">
               <span class="metric-label">Cloud &amp; LLMOps</span>
@@ -173,9 +173,15 @@
                 <div class="topo-desc">Azure · EasyOCR · PyMuPDF · FAISS · PyTorch</div>
               </div>
             </div>
-            <div class="topo-node topo-emerald">
-              <div class="topo-title">06 · AI Voice Interview Coach (Open Source · macOS Desktop)</div>
-              <div class="topo-desc">Electron 33 · Resume/JD Planner · OpenAI TTS &amp; STT · LangGraph Grader</div>
+            <div class="topo-split">
+              <div class="topo-node topo-emerald">
+                <div class="topo-title">06 · AI Voice Interview Coach</div>
+                <div class="topo-desc">Electron 33 · OpenAI TTS/STT · LangGraph Grader</div>
+              </div>
+              <div class="topo-node topo-indigo">
+                <div class="topo-title">07 · EAAP Platform (Open Source)</div>
+                <div class="topo-desc">5 LangGraph Agents · FastAPI SSE · SQLite HITL · MCP</div>
+              </div>
             </div>
           </div>
           <div class="topology-contact-strip">
@@ -224,7 +230,7 @@
           <div>
             <span class="section-kicker">SIX DELIVERABLES PER SYSTEM</span>
             <h2>Interactive Architecture Blueprint Explorer</h2>
-            <p>Select any of the 5 flagship enterprise systems or the open-source AI Voice Interview Coach build and inspect High-Level, Component/Agent, Data/AI Pipeline, Workflow, Deployment Inventory, and Architecture Decision Records (ADRs) — with diagram zoom and fullscreen expand.</p>
+            <p>Select any of the 5 flagship enterprise systems or the 2 open-source AI platforms (AI Voice Interview Coach &amp; Enterprise Agentic AI Platform) and inspect High-Level, Component/Agent, Data/AI Pipeline, Workflow, Deployment Inventory, and Architecture Decision Records (ADRs) — with diagram zoom and fullscreen expand.</p>
           </div>
           <div class="status-legend" aria-label="Architecture status legend">
             <span class="legend-item"><span class="status-tag status-backed">Implemented</span> Production-Oriented Architecture &amp; Delivery</span>
@@ -238,6 +244,7 @@
           <button class="arch-tab" type="button" role="tab" aria-selected="false" data-arch="lastenheft">04 · Lastenheft (OpenShift)</button>
           <button class="arch-tab" type="button" role="tab" aria-selected="false" data-arch="ava">05 · AVA Chatbot (Azure)</button>
           <button class="arch-tab" type="button" role="tab" aria-selected="false" data-arch="copilot">06 · AI Voice Interview Coach</button>
+          <button class="arch-tab" type="button" role="tab" aria-selected="false" data-arch="eaap">07 · EAAP (Multi-Agent Platform)</button>
         </div>
 
         <div id="arch-panel" class="arch-panel-full"></div>
@@ -279,6 +286,11 @@
               <strong>Why dossier-driven question planning + RAM TTS/STT + FastAPI LangGraph?</strong>
               <span>Inspect 4 ADRs →</span>
             </a>
+            <a href="#architecture" class="adr-mini" data-open-arch="eaap" data-open-view="adr">
+              <span class="adr-mini-sys">07 · EAAP Platform</span>
+              <strong>Why 8-layer local-first SQLite WAL + pluggable LLM &amp; MCP/RAG interfaces?</strong>
+              <span>Inspect 4 ADRs →</span>
+            </a>
           </div>
         </div>
       </div>
@@ -289,11 +301,11 @@
       <div class="container">
         <div class="section-head">
           <span class="section-kicker">EXECUTIVE COMPARISON</span>
-          <h2>Unified Six-System Architecture Matrix</h2>
+          <h2>Unified Seven-System Architecture Matrix</h2>
           <p>Side-by-side comparison across runtime environments, orchestration patterns, AI models, data layers, and business objectives.</p>
         </div>
 
-        <div class="scroll-hint" aria-hidden="true">← Scroll horizontally on mobile to compare all 6 systems →</div>
+        <div class="scroll-hint" aria-hidden="true">← Scroll horizontally on mobile to compare all 7 systems →</div>
         <div class="matrix-wrap">
           <table class="matrix-table">
             <thead>
@@ -305,6 +317,7 @@
                 <th>04 · Lastenheft Assistant</th>
                 <th>05 · AVA Chatbot</th>
                 <th>06 · AI Voice Interview Coach</th>
+                <th>07 · EAAP Platform</th>
               </tr>
             </thead>
             <tbody>
@@ -316,6 +329,7 @@
                 <td><span class="cloud-pill openshift">Red Hat OpenShift</span></td>
                 <td><span class="cloud-pill azure">Azure</span></td>
                 <td><span class="cloud-pill local">macOS 14.2+ (Local-First)</span></td>
+                <td><span class="cloud-pill local">Local-First (Python 3.12 · ₹0)</span></td>
               </tr>
               <tr>
                 <td><strong>Primary Pattern</strong></td>
@@ -325,6 +339,7 @@
                 <td>Planner–Executor–Reflection</td>
                 <td>Multimodal RAG</td>
                 <td>Voice AI Interviewer + RAG Grader</td>
+                <td>8-Layer Multi-Agent + HITL</td>
               </tr>
               <tr>
                 <td><strong>Backend</strong></td>
@@ -334,6 +349,7 @@
                 <td>FastAPI (OpenShift)</td>
                 <td>FastAPI</td>
                 <td>FastAPI + Typed WS (127.0.0.1:8765)</td>
+                <td>FastAPI + SSE (127.0.0.1:8000)</td>
               </tr>
               <tr>
                 <td><strong>Orchestration</strong></td>
@@ -343,6 +359,7 @@
                 <td>LangChain Planner–Executor</td>
                 <td>LangChain Dynamic Tools</td>
                 <td>LangGraph StateGraph (Question + Eval)</td>
+                <td>LangGraph StateGraph (5 Agents + Retry)</td>
               </tr>
               <tr>
                 <td><strong>AI / ML Engine</strong></td>
@@ -352,6 +369,7 @@
                 <td>GPT-4o + Pydantic</td>
                 <td>Multimodal LLM + PyTorch</td>
                 <td>OpenAI Responses API + TTS Voice + STT</td>
+                <td>Pluggable Mock / Ollama (qwen2.5:3b) / OpenAI</td>
               </tr>
               <tr>
                 <td><strong>Data &amp; Retrieval</strong></td>
@@ -361,6 +379,7 @@
                 <td>Structured Spec Output</td>
                 <td>FAISS + EasyOCR + PyMuPDF</td>
                 <td>SQLite (10 Tables) + ChromaDB + PyMuPDF</td>
+                <td>SQLite WAL + Checkpoint Saver + Local KB</td>
               </tr>
               <tr>
                 <td><strong>Processing</strong></td>
@@ -370,6 +389,7 @@
                 <td>OpenShift worker pods</td>
                 <td>Multimodal OCR/PDF pipeline</td>
                 <td>Swift AVAudioEngine + In-Memory RAM STT/TTS</td>
+                <td>Allowlisted Tools + MCP Schemas + PDF/DOCX</td>
               </tr>
               <tr>
                 <td><strong>Main Objective</strong></td>
@@ -379,6 +399,7 @@
                 <td>Engineering spec generation</td>
                 <td>Multimodal doc understanding</td>
                 <td>Full-window AI interview coaching</td>
+                <td>Provider-independent workflow governance</td>
               </tr>
             </tbody>
           </table>
@@ -543,23 +564,27 @@
             </div>
           </article>
 
-          <article class="project-card live-card" data-tags="live">
+          <article class="project-card live-card featured" data-tags="live">
             <div class="card-top">
-              <span class="card-num">LIVE REPOSITORY</span>
+              <span class="card-num">LIVE REPOSITORY · 8-LAYER MULTI-AGENT PLATFORM</span>
               <span class="badge badge-live">Live on GitHub</span>
             </div>
             <h3>Enterprise Agentic AI Platform (EAAP)</h3>
-            <p>Local-first, provider-independent multi-agent orchestration platform with LangGraph, FastAPI SSE streaming, Streamlit Command Center, SQLite checkpointing, and human-in-the-loop approvals.</p>
+            <p>Production-structured, local-first multi-agent orchestration platform uniting a Streamlit Command Center, FastAPI SSE gateway, 5-agent LangGraph StateGraph with SQLite checkpoint pause/resume, pluggable LLM providers, and PDF/DOCX executive reporting.</p>
             <ul class="card-points">
-              <li>5 specialist agents (Planner, Researcher, Analyst, Executor, Reviewer) with allowlisted tools &amp; MCP schemas</li>
-              <li>Multi-format local ingestion (PDF, DOCX, DOC, MD, CSV, JSON) + PDF/Word report export</li>
-              <li>Pluggable Mock, Ollama &amp; OpenAI providers with automated quality &amp; policy evaluation</li>
+              <li>5 specialist LangGraph agents (Planner, Researcher, Analyst, Executor, Reviewer) with conditional retry loops, live per-agent SSE events &amp; HITL <code>interrupt()</code> gates</li>
+              <li>7 allowlisted Pydantic tools with MCP JSON Schema export (<code>export_mcp_tools</code>), AST calculator (no shell/eval), path confinement &amp; <code>SecretStr</code> redaction</li>
+              <li>Provider-independent <code>Mock</code> / <code>Ollama</code> / <code>OpenAI</code> factory, gitignored multi-format ingestion (PDF/DOCX/DOC/MD/CSV/JSON), SQLite WAL persistence &amp; PDF/Word export</li>
             </ul>
             <div class="card-footer">
               <div class="tag-row">
-                <span>LangGraph</span><span>FastAPI</span><span>Streamlit</span><span>SQLite</span><span>OpenAI / Ollama</span>
+                <span>LangGraph</span><span>FastAPI + SSE</span><span>Streamlit</span><span>SQLite WAL</span><span>MCP Schemas</span><span>OpenAI / Ollama</span>
               </div>
-              <a class="repo-link" href="https://github.com/Chetan-sharma04/enterprise-agentic-ai-platform" target="_blank" rel="noopener noreferrer">View Repo →</a>
+              <div class="card-links">
+                <a class="repo-link" href="https://github.com/Chetan-sharma04/enterprise-agentic-ai-platform" target="_blank" rel="noopener noreferrer">View Repo →</a>
+                <a class="adr-link" href="#architecture" data-open-arch="eaap" data-open-view="hld">Architecture</a>
+                <a class="adr-link" href="#architecture" data-open-arch="eaap" data-open-view="adr">ADRs</a>
+              </div>
             </div>
           </article>
 
